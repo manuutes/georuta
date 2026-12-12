@@ -486,7 +486,7 @@
   </div>
 
   <script>
-        const DRIVING_COUNTRIES = [
+    const DRIVING_COUNTRIES = [
       // Conducción por la izquierda con cobertura en Google Street View
       { country: "Australia", side: "left" },
       { country: "Reino Unido", side: "left" },
@@ -645,6 +645,33 @@
       }
     ];
 
+    const HEMISPHERE_ITEMS = [
+      {
+        clue: "El sol se ve hacia el sur y las sombras apuntan al norte",
+        side: "north"
+      },
+      {
+        clue: "El sol se ve hacia el norte y las sombras apuntan al sur",
+        side: "south"
+      },
+      {
+        clue: "Sombras hacia el norte al mediodía en carretera abierta",
+        side: "north"
+      },
+      {
+        clue: "Sombras hacia el sur al mediodía en carretera abierta",
+        side: "south"
+      },
+      {
+        clue: "Sol en el cielo del norte en zona de cobertura",
+        side: "south"
+      },
+      {
+        clue: "Sol en el cielo del sur en zona de cobertura",
+        side: "north"
+      }
+    ];
+
     const LEVELS_DATA = {
       1: {
         title: "Nivel 1 — Fundamentos rápidos",
@@ -724,6 +751,7 @@
     let currentTopicId = null;
     let currentDrivingItem = null;
     let currentLanguageItem = null;
+    let currentHemisphereItem = null;
     let drivingStreak = 0;
 
     const themeBtn = document.getElementById("themeBtn");
@@ -835,7 +863,7 @@
       updateStreakUI();
 
       [leftSideBtn, rightSideBtn].forEach((btn) => {
-                btn.disabled = false;
+        btn.disabled = false;
         btn.classList.remove("correct", "wrong");
       });
       nextWrap.classList.remove("visible");
@@ -910,16 +938,77 @@
       nextWrap.classList.add("visible");
     }
 
+    function loadHemisphereRound() {
+      const candidates = HEMISPHERE_ITEMS.filter(
+        (item) => item.clue !== (currentHemisphereItem && currentHemisphereItem.clue)
+      );
+      const pool = candidates.length ? candidates : HEMISPHERE_ITEMS;
+      currentHemisphereItem = pool[Math.floor(Math.random() * pool.length)];
+
+      promptLabel.textContent = "Sol y sombras";
+      promptText.textContent = currentHemisphereItem.clue;
+
+      optionsGrid.classList.remove("active");
+      optionsGrid.innerHTML = "";
+      streakPanel.classList.remove("active");
+      sideActions.classList.add("active");
+
+      leftSideBtn.textContent = "Hemisferio Norte";
+      rightSideBtn.textContent = "Hemisferio Sur";
+      leftSideBtn.dataset.side = "north";
+      rightSideBtn.dataset.side = "south";
+
+      [leftSideBtn, rightSideBtn].forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove("correct", "wrong");
+      });
+      nextWrap.classList.remove("visible");
+    }
+
+    function handleHemisphereClick(btn, chosenSide) {
+      if (!currentHemisphereItem) return;
+      [leftSideBtn, rightSideBtn].forEach((b) => (b.disabled = true));
+
+      if (chosenSide === currentHemisphereItem.side) {
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      nextWrap.classList.add("visible");
+    }
+
     function loadCurrentTopicRound() {
       if (currentTopicId === "language-script") {
         loadLanguageRound();
+      } else if (currentTopicId === "sun-hemisphere") {
+        loadHemisphereRound();
       } else {
+        sideActions.classList.add("active");
+        leftSideBtn.textContent = "Izquierda";
+        rightSideBtn.textContent = "Derecha";
+        leftSideBtn.dataset.side = "left";
+        rightSideBtn.dataset.side = "right";
         loadDrivingRound();
       }
     }
 
-    leftSideBtn.addEventListener("click", () => handleSideClick(leftSideBtn, "left"));
-    rightSideBtn.addEventListener("click", () => handleSideClick(rightSideBtn, "right"));
+    leftSideBtn.addEventListener("click", () => {
+      if (currentTopicId === "sun-hemisphere") {
+        handleHemisphereClick(leftSideBtn, "north");
+      } else {
+        handleSideClick(leftSideBtn, "left");
+      }
+    });
+
+    rightSideBtn.addEventListener("click", () => {
+      if (currentTopicId === "sun-hemisphere") {
+        handleHemisphereClick(rightSideBtn, "south");
+      } else {
+        handleSideClick(rightSideBtn, "right");
+      }
+    });
+
     nextBtn.addEventListener("click", loadCurrentTopicRound);
 
     function openPractice(topicId, topicTitle) {
