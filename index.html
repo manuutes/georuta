@@ -877,6 +877,109 @@
     });
 
     renderLevel(1);
-  </script>
+<style id="streak-addon-style">
+  .streak-panel {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .streak-count {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent-hover);
+  }
+
+  .streak-goal {
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .streak-goal.reached {
+    color: var(--accent-hover);
+  }
+</style>
+
+<script id="streak-addon-script">
+  (() => {
+    const practiceBox = document.getElementById("practiceBox");
+    const leftBtn = document.getElementById("leftSideBtn");
+    const rightBtn = document.getElementById("rightSideBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    if (!practiceBox || !leftBtn || !rightBtn || !nextBtn) return;
+
+    let streak = 0;
+    let countedThisRound = false;
+
+    const panel = document.createElement("div");
+    panel.className = "streak-panel";
+    panel.id = "drivingStreakPanel";
+    panel.innerHTML = `
+      <span class="streak-count" id="drivingStreakCount">Racha: 0</span>
+      <span class="streak-goal" id="drivingStreakGoal">Si llegas a 20 te lo sabes bien</span>
+    `;
+    practiceBox.appendChild(panel);
+
+    const streakCountEl = document.getElementById("drivingStreakCount");
+    const streakGoalEl = document.getElementById("drivingStreakGoal");
+
+    function updateStreakUI() {
+      streakCountEl.textContent = `Racha: ${streak}`;
+      if (streak >= 20) {
+        streakGoalEl.textContent = "¡Racha de 20 alcanzada! Si llegas a 20 te lo sabes bien";
+        streakGoalEl.classList.add("reached");
+      } else {
+        streakGoalEl.textContent = "Si llegas a 20 te lo sabes bien";
+        streakGoalEl.classList.remove("reached");
+      }
+    }
+
+    function syncVisibility() {
+      const isDriving =
+        typeof currentTopicId === "undefined" || currentTopicId === "driving-side";
+      panel.style.display = isDriving ? "flex" : "none";
+    }
+
+    function onSideAnswer(btn) {
+      if (countedThisRound) return;
+      countedThisRound = true;
+
+      if (btn.classList.contains("correct")) {
+        streak += 1;
+      } else if (btn.classList.contains("wrong")) {
+        streak = 0;
+      }
+      updateStreakUI();
+    }
+
+    leftBtn.addEventListener("click", () => setTimeout(() => onSideAnswer(leftBtn), 0));
+    rightBtn.addEventListener("click", () => setTimeout(() => onSideAnswer(rightBtn), 0));
+
+    nextBtn.addEventListener("click", () => {
+      countedThisRound = false;
+      syncVisibility();
+    });
+
+    document.querySelectorAll(".btn-practice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        countedThisRound = false;
+        syncVisibility();
+      });
+    });
+
+    updateStreakUI();
+    syncVisibility();
+  })();
+
+</script>
 </body>
 </html>
