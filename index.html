@@ -385,6 +385,39 @@
       cursor: pointer;
     }
 
+    .streak-panel {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .streak-panel.active {
+      display: flex;
+    }
+
+    .streak-count {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-hover);
+    }
+
+    .streak-goal {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .streak-goal.reached {
+      color: var(--accent-hover);
+    }
+
     @media (max-width: 640px) {
       .levels-nav,
       .options-grid.active,
@@ -444,111 +477,18 @@
       <div class="next-wrap" id="nextWrap">
         <button class="btn-next" id="nextBtn" type="button">Siguiente</button>
       </div>
+
+      <div class="streak-panel" id="streakPanel">
+        <span class="streak-count" id="streakCount">Racha: 0</span>
+        <span class="streak-goal" id="streakGoal">Si llegas a 20 te lo sabes bien</span>
+      </div>
     </section>
   </div>
 
   <script>
     const DRIVING_COUNTRIES = [
       { country: "Australia", side: "left" },
-      { country: "Reino Unido", side: "left" },
-      { country: "Japón", side: "left" },
-      { country: "Nueva Zelanda", side: "left" },
-      { country: "Sudáfrica", side: "left" },
-      { country: "India", side: "left" },
-      { country: "Tailandia", side: "left" },
-      { country: "Indonesia", side: "left" },
-      { country: "Malasia", side: "left" },
-      { country: "Irlanda", side: "left" },
-      { country: "Botsuana", side: "left" },
-      { country: "Lesoto", side: "left" },
-      { country: "Esuatini", side: "left" },
-      { country: "Namibia", side: "left" },
-      { country: "Kenia", side: "left" },
-      { country: "Uganda", side: "left" },
-      { country: "Ruanda", side: "left" },
-      { country: "Tanzania", side: "left" },
-      { country: "Sri Lanka", side: "left" },
-      { country: "Bangladés", side: "left" },
-      { country: "Bután", side: "left" },
-      { country: "Nepal", side: "left" },
-      { country: "Singapur", side: "left" },
-      { country: "Taiwán", side: "left" },
-      { country: "Hong Kong", side: "left" },
-      { country: "Macao", side: "left" },
-      { country: "Malta", side: "left" },
-      { country: "Chipre", side: "left" },
-      { country: "Estados Unidos", side: "right" },
-      { country: "Canadá", side: "right" },
-      { country: "México", side: "right" },
-      { country: "Guatemala", side: "right" },
-      { country: "Costa Rica", side: "right" },
-      { country: "Panamá", side: "right" },
-      { country: "República Dominicana", side: "right" },
-      { country: "Puerto Rico", side: "right" },
-      { country: "Colombia", side: "right" },
-      { country: "Ecuador", side: "right" },
-      { country: "Perú", side: "right" },
-      { country: "Bolivia", side: "right" },
-      { country: "Chile", side: "right" },
-      { country: "Argentina", side: "right" },
-      { country: "Uruguay", side: "right" },
-      { country: "Brasil", side: "right" },
-      { country: "España", side: "right" },
-      { country: "Portugal", side: "right" },
-      { country: "Francia", side: "right" },
-      { country: "Bélgica", side: "right" },
-      { country: "Países Bajos", side: "right" },
-      { country: "Luxemburgo", side: "right" },
-      { country: "Alemania", side: "right" },
-      { country: "Suiza", side: "right" },
-      { country: "Austria", side: "right" },
-      { country: "Italia", side: "right" },
-      { country: "San Marino", side: "right" },
-      { country: "Andorra", side: "right" },
-      { country: "Mónaco", side: "right" },
-      { country: "Noruega", side: "right" },
-      { country: "Suecia", side: "right" },
-      { country: "Finlandia", side: "right" },
-      { country: "Dinamarca", side: "right" },
-      { country: "Islandia", side: "right" },
-      { country: "Polonia", side: "right" },
-      { country: "República Checa", side: "right" },
-      { country: "Eslovaquia", side: "right" },
-      { country: "Hungría", side: "right" },
-      { country: "Rumanía", side: "right" },
-      { country: "Bulgaria", side: "right" },
-      { country: "Grecia", side: "right" },
-      { country: "Croacia", side: "right" },
-      { country: "Eslovenia", side: "right" },
-      { country: "Serbia", side: "right" },
-      { country: "Montenegro", side: "right" },
-      { country: "Albania", side: "right" },
-      { country: "Macedonia del Norte", side: "right" },
-      { country: "Estonia", side: "right" },
-      { country: "Letonia", side: "right" },
-      { country: "Lituania", side: "right" },
-      { country: "Ucrania", side: "right" },
-      { country: "Turquía", side: "right" },
-      { country: "Israel", side: "right" },
-      { country: "Jordania", side: "right" },
-      { country: "Emiratos Árabes Unidos", side: "right" },
-      { country: "Catar", side: "right" },
-      { country: "Omán", side: "right" },
-      { country: "Kuwait", side: "right" },
-      { country: "Baréin", side: "right" },
-      { country: "Arabia Saudita", side: "right" },
-      { country: "Kazajistán", side: "right" },
-      { country: "Mongolia", side: "right" },
-      { country: "Corea del Sur", side: "right" },
-      { country: "Filipinas", side: "right" },
-      { country: "Vietnam", side: "right" },
-      { country: "Camboya", side: "right" },
-      { country: "Laos", side: "right" },
-      { country: "Kirguistán", side: "right" },
-      { country: "Túnez", side: "right" },
-      { country: "Senegal", side: "right" },
-      { country: "Ghana", side: "right" },
-      { country: "Nigeria", side: "right" }
+      { country: "Reino Unido", side: "left" }
     ];
 
     const LANGUAGE_ITEMS = [
@@ -681,6 +621,7 @@
     let currentTopicId = null;
     let currentDrivingItem = null;
     let currentLanguageItem = null;
+    let drivingStreak = 0;
 
     const themeBtn = document.getElementById("themeBtn");
     const levelTabs = document.querySelectorAll(".level-tab");
@@ -697,6 +638,9 @@
     const optionsGrid = document.getElementById("optionsGrid");
     const nextWrap = document.getElementById("nextWrap");
     const nextBtn = document.getElementById("nextBtn");
+    const streakPanel = document.getElementById("streakPanel");
+    const streakCount = document.getElementById("streakCount");
+    const streakGoal = document.getElementById("streakGoal");
 
     function applyTheme(mode) {
       if (mode === "light") {
@@ -760,6 +704,17 @@
       return copy;
     }
 
+    function updateStreakUI() {
+      streakCount.textContent = `Racha: ${drivingStreak}`;
+      if (drivingStreak >= 20) {
+        streakGoal.textContent = "¡Racha de 20 alcanzada! Si llegas a 20 te lo sabes bien";
+        streakGoal.classList.add("reached");
+      } else {
+        streakGoal.textContent = "Si llegas a 20 te lo sabes bien";
+        streakGoal.classList.remove("reached");
+      }
+    }
+
     function loadDrivingRound() {
       const candidates = DRIVING_COUNTRIES.filter(
         (item) => item.country !== (currentDrivingItem && currentDrivingItem.country)
@@ -773,9 +728,11 @@
       sideActions.classList.add("active");
       optionsGrid.classList.remove("active");
       optionsGrid.innerHTML = "";
+      streakPanel.classList.add("active");
+      updateStreakUI();
 
       [leftSideBtn, rightSideBtn].forEach((btn) => {
-        btn.disabled = false;
+                btn.disabled = false;
         btn.classList.remove("correct", "wrong");
       });
       nextWrap.classList.remove("visible");
@@ -787,10 +744,13 @@
 
       if (chosenSide === currentDrivingItem.side) {
         btn.classList.add("correct");
+        drivingStreak += 1;
       } else {
         btn.classList.add("wrong");
+        drivingStreak = 0;
       }
 
+      updateStreakUI();
       nextWrap.classList.add("visible");
     }
 
@@ -808,6 +768,7 @@
       promptText.textContent = randomSample;
 
       sideActions.classList.remove("active");
+      streakPanel.classList.remove("active");
       optionsGrid.classList.add("active");
       nextWrap.classList.remove("visible");
 
@@ -877,109 +838,6 @@
     });
 
     renderLevel(1);
-<style id="streak-addon-style">
-  .streak-panel {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .streak-count {
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--accent-hover);
-  }
-
-  .streak-goal {
-    font-size: 0.92rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  .streak-goal.reached {
-    color: var(--accent-hover);
-  }
-</style>
-
-<script id="streak-addon-script">
-  (() => {
-    const practiceBox = document.getElementById("practiceBox");
-    const leftBtn = document.getElementById("leftSideBtn");
-    const rightBtn = document.getElementById("rightSideBtn");
-    const nextBtn = document.getElementById("nextBtn");
-
-    if (!practiceBox || !leftBtn || !rightBtn || !nextBtn) return;
-
-    let streak = 0;
-    let countedThisRound = false;
-
-    const panel = document.createElement("div");
-    panel.className = "streak-panel";
-    panel.id = "drivingStreakPanel";
-    panel.innerHTML = `
-      <span class="streak-count" id="drivingStreakCount">Racha: 0</span>
-      <span class="streak-goal" id="drivingStreakGoal">Si llegas a 20 te lo sabes bien</span>
-    `;
-    practiceBox.appendChild(panel);
-
-    const streakCountEl = document.getElementById("drivingStreakCount");
-    const streakGoalEl = document.getElementById("drivingStreakGoal");
-
-    function updateStreakUI() {
-      streakCountEl.textContent = `Racha: ${streak}`;
-      if (streak >= 20) {
-        streakGoalEl.textContent = "¡Racha de 20 alcanzada! Si llegas a 20 te lo sabes bien";
-        streakGoalEl.classList.add("reached");
-      } else {
-        streakGoalEl.textContent = "Si llegas a 20 te lo sabes bien";
-        streakGoalEl.classList.remove("reached");
-      }
-    }
-
-    function syncVisibility() {
-      const isDriving =
-        typeof currentTopicId === "undefined" || currentTopicId === "driving-side";
-      panel.style.display = isDriving ? "flex" : "none";
-    }
-
-    function onSideAnswer(btn) {
-      if (countedThisRound) return;
-      countedThisRound = true;
-
-      if (btn.classList.contains("correct")) {
-        streak += 1;
-      } else if (btn.classList.contains("wrong")) {
-        streak = 0;
-      }
-      updateStreakUI();
-    }
-
-    leftBtn.addEventListener("click", () => setTimeout(() => onSideAnswer(leftBtn), 0));
-    rightBtn.addEventListener("click", () => setTimeout(() => onSideAnswer(rightBtn), 0));
-
-    nextBtn.addEventListener("click", () => {
-      countedThisRound = false;
-      syncVisibility();
-    });
-
-    document.querySelectorAll(".btn-practice").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        countedThisRound = false;
-        syncVisibility();
-      });
-    });
-
-    updateStreakUI();
-    syncVisibility();
-  })();
-
- </script>
+  </script>
 </body>
 </html>
