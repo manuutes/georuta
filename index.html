@@ -250,7 +250,7 @@
       font-weight: 600;
     }
 
-    .country-box {
+    .prompt-box {
       width: 100%;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -260,26 +260,76 @@
       text-align: center;
     }
 
-    .country-label {
+    .prompt-label {
       display: block;
       font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .country-name {
-      font-size: 2rem;
+    .prompt-text {
+      font-size: 1.9rem;
       font-weight: 800;
       color: var(--text);
+      word-break: break-word;
     }
 
-    .side-actions {
-      display: grid;
+    .options-grid {
+      display: none;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 16px;
+    }
+
+    .options-grid.active {
+      display: grid;
+    }
+
+    .option-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-2);
+      background: var(--surface);
+    }
+
+    .option-btn.correct {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .side-actions {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .side-actions.active {
+      display: grid;
     }
 
     .btn-side {
@@ -337,7 +387,8 @@
 
     @media (max-width: 640px) {
       .levels-nav,
-      .side-actions {
+      .options-grid.active,
+      .side-actions.active {
         grid-template-columns: 1fr;
       }
     }
@@ -378,15 +429,17 @@
         <button class="btn-close" id="closePracticeBtn" type="button">Cerrar práctica</button>
       </div>
 
-      <div class="country-box">
-        <span class="country-label">País en Google Maps</span>
-        <span class="country-name" id="countryName">Australia</span>
+      <div class="prompt-box">
+        <span class="prompt-label" id="promptLabel">País en Google Maps</span>
+        <span class="prompt-text" id="promptText">Australia</span>
       </div>
 
-      <div class="side-actions">
+      <div class="side-actions" id="sideActions">
         <button class="btn-side" id="leftSideBtn" type="button" data-side="left">Izquierda</button>
         <button class="btn-side" id="rightSideBtn" type="button" data-side="right">Derecha</button>
       </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
 
       <div class="next-wrap" id="nextWrap">
         <button class="btn-next" id="nextBtn" type="button">Siguiente</button>
@@ -396,7 +449,6 @@
 
   <script>
     const DRIVING_COUNTRIES = [
-      // Conducción por la izquierda con cobertura en Google Maps
       { country: "Australia", side: "left" },
       { country: "Reino Unido", side: "left" },
       { country: "Japón", side: "left" },
@@ -425,8 +477,6 @@
       { country: "Macao", side: "left" },
       { country: "Malta", side: "left" },
       { country: "Chipre", side: "left" },
-
-      // Conducción por la derecha con cobertura en Google Maps
       { country: "Estados Unidos", side: "right" },
       { country: "Canadá", side: "right" },
       { country: "México", side: "right" },
@@ -499,6 +549,57 @@
       { country: "Senegal", side: "right" },
       { country: "Ghana", side: "right" },
       { country: "Nigeria", side: "right" }
+    ];
+
+    const LANGUAGE_ITEMS = [
+      {
+        option: "Indonesio (Indonesia)",
+        samples: ["Selamat jalan", "Terima kasih", "Jalan raya", "Rumah makan"]
+      },
+      {
+        option: "Griego (Grecia)",
+        samples: ["Καλημέρα", "Ευχαριστώ", "Λεωφόρος", "Καλώς ήρθατε"]
+      },
+      {
+        option: "Ruso (Rusia)",
+        samples: ["Добро пожаловать", "Спасибо", "Главная дорога", "Выезд"]
+      },
+      {
+        option: "Árabe (Emiratos Árabes Unidos)",
+        samples: ["مرحبا بكم", "شكرا لك", "طريق سريع", "إلى اللقاء"]
+      },
+      {
+        option: "Japonés (Japón)",
+        samples: ["いらっしゃいませ", "ありがとうございます", "国道一号線", "気をつけて"]
+      },
+      {
+        option: "Coreano (Corea del Sur)",
+        samples: ["안녕하세요", "감사합니다", "고속도로", "조심해서 가세요"]
+      },
+      {
+        option: "Vietnamita (Vietnam)",
+        samples: ["Xin chào", "Cảm ơn bạn", "Đường lớn", "Chúc thượng lộ bình an"]
+      },
+      {
+        option: "Tailandés (Tailandia)",
+        samples: ["สวัสดีครับ", "ขอบคุณครับ", "ทางหลวง", "เดินทางปลอดภัย"]
+      },
+      {
+        option: "Polaco (Polonia)",
+        samples: ["Dzień dobry", "Dziękuję", "Droga krajowa", "Szerokiej drogi"]
+      },
+      {
+        option: "Turco (Turquía)",
+        samples: ["Hoş geldiniz", "Teşekkürler", "Ana yol", "İyi yolculuklar"]
+      },
+      {
+        option: "Portugués (Brasil)",
+        samples: ["Bem-vindo", "Obrigado", "Estrada principal", "Boa viagem"]
+      },
+      {
+        option: "Sueco (Suecia)",
+        samples: ["Välkommen", "Tack så mycket", "Huvudväg", "Kör försiktigt"]
+      }
     ];
 
     const LEVELS_DATA = {
@@ -577,7 +678,9 @@
     };
 
     let currentLevel = 1;
-    let currentItem = null;
+    let currentTopicId = null;
+    let currentDrivingItem = null;
+    let currentLanguageItem = null;
 
     const themeBtn = document.getElementById("themeBtn");
     const levelTabs = document.querySelectorAll(".level-tab");
@@ -586,9 +689,12 @@
     const practiceBox = document.getElementById("practiceBox");
     const practiceTopic = document.getElementById("practiceTopic");
     const closePracticeBtn = document.getElementById("closePracticeBtn");
-    const countryName = document.getElementById("countryName");
+    const promptLabel = document.getElementById("promptLabel");
+    const promptText = document.getElementById("promptText");
+    const sideActions = document.getElementById("sideActions");
     const leftSideBtn = document.getElementById("leftSideBtn");
     const rightSideBtn = document.getElementById("rightSideBtn");
+    const optionsGrid = document.getElementById("optionsGrid");
     const nextWrap = document.getElementById("nextWrap");
     const nextBtn = document.getElementById("nextBtn");
 
@@ -645,13 +751,28 @@
       });
     }
 
-    function loadCountry() {
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function loadDrivingRound() {
       const candidates = DRIVING_COUNTRIES.filter(
-        (item) => item.country !== (currentItem && currentItem.country)
+        (item) => item.country !== (currentDrivingItem && currentDrivingItem.country)
       );
       const pool = candidates.length ? candidates : DRIVING_COUNTRIES;
-      currentItem = pool[Math.floor(Math.random() * pool.length)];
-      countryName.textContent = currentItem.country;
+      currentDrivingItem = pool[Math.floor(Math.random() * pool.length)];
+
+      promptLabel.textContent = "País en Google Maps";
+      promptText.textContent = currentDrivingItem.country;
+
+      sideActions.classList.add("active");
+      optionsGrid.classList.remove("active");
+      optionsGrid.innerHTML = "";
 
       [leftSideBtn, rightSideBtn].forEach((btn) => {
         btn.disabled = false;
@@ -661,10 +782,10 @@
     }
 
     function handleSideClick(btn, chosenSide) {
-      if (!currentItem) return;
+      if (!currentDrivingItem) return;
       [leftSideBtn, rightSideBtn].forEach((b) => (b.disabled = true));
 
-      if (chosenSide === currentItem.side) {
+      if (chosenSide === currentDrivingItem.side) {
         btn.classList.add("correct");
       } else {
         btn.classList.add("wrong");
@@ -673,14 +794,75 @@
       nextWrap.classList.add("visible");
     }
 
+    function loadLanguageRound() {
+      const candidates = LANGUAGE_ITEMS.filter(
+        (item) => item.option !== (currentLanguageItem && currentLanguageItem.option)
+      );
+      const pool = candidates.length ? candidates : LANGUAGE_ITEMS;
+      currentLanguageItem = pool[Math.floor(Math.random() * pool.length)];
+
+      const randomSample =
+        currentLanguageItem.samples[Math.floor(Math.random() * currentLanguageItem.samples.length)];
+
+      promptLabel.textContent = "Alfabeto / muestra de texto";
+      promptText.textContent = randomSample;
+
+      sideActions.classList.remove("active");
+      optionsGrid.classList.add("active");
+      nextWrap.classList.remove("visible");
+
+      const distractors = shuffle(
+        LANGUAGE_ITEMS.filter((item) => item.option !== currentLanguageItem.option)
+      )
+        .slice(0, 3)
+        .map((item) => item.option);
+
+      const choices = shuffle([currentLanguageItem.option, ...distractors]);
+
+      optionsGrid.innerHTML = choices
+        .map(
+          (choice) => `
+            <button class="option-btn" type="button" data-option="${choice}">${choice}</button>
+          `
+        )
+        .join("");
+
+      optionsGrid.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleLanguageClick(btn, btn.dataset.option));
+      });
+    }
+
+    function handleLanguageClick(btn, chosenOption) {
+      if (!currentLanguageItem) return;
+      const allBtns = optionsGrid.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (chosenOption === currentLanguageItem.option) {
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      nextWrap.classList.add("visible");
+    }
+
+    function loadCurrentTopicRound() {
+      if (currentTopicId === "language-script") {
+        loadLanguageRound();
+      } else {
+        loadDrivingRound();
+      }
+    }
+
     leftSideBtn.addEventListener("click", () => handleSideClick(leftSideBtn, "left"));
     rightSideBtn.addEventListener("click", () => handleSideClick(rightSideBtn, "right"));
-    nextBtn.addEventListener("click", loadCountry);
+    nextBtn.addEventListener("click", loadCurrentTopicRound);
 
     function openPractice(topicId, topicTitle) {
+      currentTopicId = topicId;
       practiceTopic.textContent = `Nivel ${currentLevel} · ${topicTitle}`;
       practiceBox.classList.add("active");
-      loadCountry();
+      loadCurrentTopicRound();
       practiceBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
