@@ -396,8 +396,109 @@
 
   <script>
     const DRIVING_COUNTRIES = [
+      // Conducción por la izquierda con cobertura en Google Maps
       { country: "Australia", side: "left" },
-      { country: "Reino Unido", side: "left" }
+      { country: "Reino Unido", side: "left" },
+      { country: "Japón", side: "left" },
+      { country: "Nueva Zelanda", side: "left" },
+      { country: "Sudáfrica", side: "left" },
+      { country: "India", side: "left" },
+      { country: "Tailandia", side: "left" },
+      { country: "Indonesia", side: "left" },
+      { country: "Malasia", side: "left" },
+      { country: "Irlanda", side: "left" },
+      { country: "Botsuana", side: "left" },
+      { country: "Lesoto", side: "left" },
+      { country: "Esuatini", side: "left" },
+      { country: "Namibia", side: "left" },
+      { country: "Kenia", side: "left" },
+      { country: "Uganda", side: "left" },
+      { country: "Ruanda", side: "left" },
+      { country: "Tanzania", side: "left" },
+      { country: "Sri Lanka", side: "left" },
+      { country: "Bangladés", side: "left" },
+      { country: "Bután", side: "left" },
+      { country: "Nepal", side: "left" },
+      { country: "Singapur", side: "left" },
+      { country: "Taiwán", side: "left" },
+      { country: "Hong Kong", side: "left" },
+      { country: "Macao", side: "left" },
+      { country: "Malta", side: "left" },
+      { country: "Chipre", side: "left" },
+
+      // Conducción por la derecha con cobertura en Google Maps
+      { country: "Estados Unidos", side: "right" },
+      { country: "Canadá", side: "right" },
+      { country: "México", side: "right" },
+      { country: "Guatemala", side: "right" },
+      { country: "Costa Rica", side: "right" },
+      { country: "Panamá", side: "right" },
+      { country: "República Dominicana", side: "right" },
+      { country: "Puerto Rico", side: "right" },
+      { country: "Colombia", side: "right" },
+      { country: "Ecuador", side: "right" },
+      { country: "Perú", side: "right" },
+      { country: "Bolivia", side: "right" },
+      { country: "Chile", side: "right" },
+      { country: "Argentina", side: "right" },
+      { country: "Uruguay", side: "right" },
+      { country: "Brasil", side: "right" },
+      { country: "España", side: "right" },
+      { country: "Portugal", side: "right" },
+      { country: "Francia", side: "right" },
+      { country: "Bélgica", side: "right" },
+      { country: "Países Bajos", side: "right" },
+      { country: "Luxemburgo", side: "right" },
+      { country: "Alemania", side: "right" },
+      { country: "Suiza", side: "right" },
+      { country: "Austria", side: "right" },
+      { country: "Italia", side: "right" },
+      { country: "San Marino", side: "right" },
+      { country: "Andorra", side: "right" },
+      { country: "Mónaco", side: "right" },
+      { country: "Noruega", side: "right" },
+      { country: "Suecia", side: "right" },
+      { country: "Finlandia", side: "right" },
+      { country: "Dinamarca", side: "right" },
+      { country: "Islandia", side: "right" },
+      { country: "Polonia", side: "right" },
+      { country: "República Checa", side: "right" },
+      { country: "Eslovaquia", side: "right" },
+      { country: "Hungría", side: "right" },
+      { country: "Rumanía", side: "right" },
+      { country: "Bulgaria", side: "right" },
+      { country: "Grecia", side: "right" },
+      { country: "Croacia", side: "right" },
+      { country: "Eslovenia", side: "right" },
+      { country: "Serbia", side: "right" },
+      { country: "Montenegro", side: "right" },
+      { country: "Albania", side: "right" },
+      { country: "Macedonia del Norte", side: "right" },
+      { country: "Estonia", side: "right" },
+      { country: "Letonia", side: "right" },
+      { country: "Lituania", side: "right" },
+      { country: "Ucrania", side: "right" },
+      { country: "Turquía", side: "right" },
+      { country: "Israel", side: "right" },
+      { country: "Jordania", side: "right" },
+      { country: "Emiratos Árabes Unidos", side: "right" },
+      { country: "Catar", side: "right" },
+      { country: "Omán", side: "right" },
+      { country: "Kuwait", side: "right" },
+      { country: "Baréin", side: "right" },
+      { country: "Arabia Saudita", side: "right" },
+      { country: "Kazajistán", side: "right" },
+      { country: "Mongolia", side: "right" },
+      { country: "Corea del Sur", side: "right" },
+      { country: "Filipinas", side: "right" },
+      { country: "Vietnam", side: "right" },
+      { country: "Camboya", side: "right" },
+      { country: "Laos", side: "right" },
+      { country: "Kirguistán", side: "right" },
+      { country: "Túnez", side: "right" },
+      { country: "Senegal", side: "right" },
+      { country: "Ghana", side: "right" },
+      { country: "Nigeria", side: "right" }
     ];
 
     const LEVELS_DATA = {
@@ -545,10 +646,11 @@
     }
 
     function loadCountry() {
-      const next =
-        DRIVING_COUNTRIES.find((item) => item.country !== (currentItem && currentItem.country)) ||
-        DRIVING_COUNTRIES[0];
-      currentItem = next;
+      const candidates = DRIVING_COUNTRIES.filter(
+        (item) => item.country !== (currentItem && currentItem.country)
+      );
+      const pool = candidates.length ? candidates : DRIVING_COUNTRIES;
+      currentItem = pool[Math.floor(Math.random() * pool.length)];
       countryName.textContent = currentItem.country;
 
       [leftSideBtn, rightSideBtn].forEach((btn) => {
