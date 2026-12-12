@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GeoRuta — Guía progresiva de GeoGuessr para principiantes</title>
   <style>
-    :root,
-    :root[data-theme="dark"] {
+    :root {
       --bg: #0d1117;
       --surface: #161b22;
       --surface-2: #1f2630;
@@ -14,12 +13,14 @@
       --muted: #8b949e;
       --border: #30363d;
       --accent: #2ea043;
-      --accent-soft: rgba(46, 160, 67, 0.15);
+      --accent-hover: #3fb950;
+      --accent-soft: rgba(46, 160, 67, 0.18);
       --accent-2: #58a6ff;
+      --danger: #f85149;
+      --danger-soft: rgba(248, 81, 73, 0.18);
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    :root[data-theme="light"],
     body.light-mode {
       --bg: #f6f8fa;
       --surface: #ffffff;
@@ -28,8 +29,11 @@
       --muted: #57606a;
       --border: #d0d7de;
       --accent: #1f883d;
-      --accent-soft: rgba(31, 136, 61, 0.12);
+      --accent-hover: #2da44e;
+      --accent-soft: rgba(31, 136, 61, 0.14);
       --accent-2: #0969da;
+      --danger: #cf222e;
+      --danger-soft: rgba(207, 34, 46, 0.14);
       --shadow: 0 8px 24px rgba(31, 35, 40, 0.08);
     }
 
@@ -41,31 +45,30 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      padding-bottom: 4rem;
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem;
+      padding: 28px 20px 64px;
     }
 
     header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
       letter-spacing: -0.02em;
     }
 
@@ -74,192 +77,269 @@
       font-size: 0.95rem;
     }
 
-    .btn {
-      background-color: var(--surface);
+    .btn-theme {
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      border-color: var(--accent-2);
-      background-color: var(--surface-2);
+    .btn-theme:hover {
+      background: var(--surface-2);
     }
 
-    .btn-subtle {
-      font-size: 0.8rem;
-      padding: 0.35rem 0.7rem;
-      color: var(--muted);
+    .levels-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
-    .progress-card {
-      margin-top: 1.25rem;
-      background-color: var(--surface);
+    .level-tab {
+      background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1rem 1.25rem;
-      box-shadow: var(--shadow);
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.6rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background-color: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .tab-btn {
-      flex: 1 1 180px;
-      background-color: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
+      padding: 14px 16px;
       text-align: left;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .tab-btn strong {
+    .level-tab:hover {
+      border-color: var(--accent-2);
+    }
+
+    .level-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .level-tab .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .level-tab.active .tag {
+      color: var(--accent-hover);
+    }
+
+    .level-tab .title {
+      font-size: 1.05rem;
+      font-weight: 700;
       display: block;
-      color: var(--text);
+    }
+
+    .level-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .level-banner h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .level-banner p {
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
-    .tab-btn span {
-      font-size: 0.82rem;
-    }
-
-    .tab-btn.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--text);
-    }
-
-    .panel {
-      display: none;
-      margin-top: 1.25rem;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .grid {
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      gap: 16px;
     }
 
     .card {
-      background-color: var(--surface);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
     }
 
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.45rem;
+    .card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
       color: var(--accent-2);
     }
 
-    .card p, .card li {
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .card ul {
-      padding-left: 1.15rem;
-      margin-top: 0.4rem;
-    }
-
-    .card li {
-      margin-bottom: 0.3rem;
-    }
-
-    .checklist-box {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem;
-    }
-
-    .checklist-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      gap: 0.5rem;
-    }
-
-    .checklist-header h2 {
-      font-size: 1.1rem;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.55rem 0;
-      border-top: 1px solid var(--border);
-      cursor: pointer;
+    .card-content p {
+      color: var(--muted);
       font-size: 0.94rem;
     }
 
-    .check-item:first-of-type {
-      border-top: none;
-    }
-
-    .check-item input[type="checkbox"] {
-      margin-top: 0.25rem;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
+    .btn-practice {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
       cursor: pointer;
-      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
-    .check-item.done span {
-      text-decoration: line-through;
+    .btn-practice:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-practice:active {
+      transform: scale(0.99);
+    }
+
+    /* Zona de práctica */
+    .practice-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-box.active {
+      display: block;
+    }
+
+    .practice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .practice-topic {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      text-transform: uppercase;
+    }
+
+    .btn-close {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .country-box {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 32px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .country-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
       color: var(--muted);
+      margin-bottom: 8px;
     }
 
-    code {
-      background-color: var(--surface-2);
-      padding: 0.12rem 0.38rem;
-      border-radius: 5px;
-      font-size: 0.88em;
+    .country-name {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .side-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-side {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-side:hover:not(:disabled) {
+      border-color: var(--accent-2);
+      background: var(--surface);
+    }
+
+    .btn-side.correct {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .btn-side.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-side:disabled {
+      cursor: default;
+    }
+
+    .next-wrap {
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .next-wrap.visible {
+      display: flex;
+    }
+
+    .btn-next {
+      background: var(--accent-2);
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .levels-nav,
+      .side-actions {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -268,298 +348,251 @@
     <header>
       <div class="brand">
         <h1>GeoRuta</h1>
-        <p>Guía paso a paso para empezar en GeoGuessr sin saturarte</p>
+        <p>Guía progresiva de GeoGuessr para principiantes</p>
       </div>
-      <button id="themeToggle" class="btn" type="button" aria-pressed="false">Modo claro</button>
+      <button class="btn-theme" id="themeBtn" type="button">Modo claro</button>
     </header>
 
-    <section class="progress-card" aria-label="Progreso general">
-      <div class="progress-top">
-        <span id="progressLabel">Progreso de tu checklist: 0 / 9 completados</span>
-        <span id="progressPercent">0%</span>
-      </div>
-      <div class="progress-bar">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-    </section>
-
-    <nav class="tabs" aria-label="Niveles de aprendizaje">
-      <button class="tab-btn active" data-tab="lvl1" type="button">
-        <strong>Nivel 1: Lo esencial</strong>
-        <span>Descarta regiones en segundos</span>
+    <nav class="levels-nav" aria-label="Niveles de aprendizaje">
+      <button class="level-tab active" data-level="1" type="button">
+        <span class="tag">Nivel 1</span>
+        <span class="title">Fundamentos rápidos</span>
       </button>
-      <button class="tab-btn" data-tab="lvl2" type="button">
-        <strong>Nivel 2: Letras y webs</strong>
-        <span>Idiomas, alfabetos y dominios</span>
+      <button class="level-tab" data-level="2" type="button">
+        <span class="tag">Nivel 2</span>
+        <span class="title">Entorno y carreteras</span>
       </button>
-      <button class="tab-btn" data-tab="lvl3" type="button">
-        <strong>Nivel 3: Carretera y coche</strong>
-        <span>Líneas, matrículas y metas</span>
+      <button class="level-tab" data-level="3" type="button">
+        <span class="tag">Nivel 3</span>
+        <span class="title">Detalles finos</span>
       </button>
     </nav>
 
-    <!-- NIVEL 1 -->
-    <section id="lvl1" class="panel active">
-      <div class="grid">
-        <article class="card">
-          <h3>1. Lado de conducción</h3>
-          <p>Mira por qué lado van los coches o hacia dónde apuntan las señales.</p>
-          <ul>
-            <li><strong>Izquierda:</strong> Reino Unido, Australia, Japón, Tailandia, Indonesia, India, Sudáfrica.</li>
-            <li><strong>Derecha:</strong> Mayoría de Europa, América, África francófona y resto de Asia.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>2. Sol y hemisferio</h3>
-          <p>Usa la brújula como referencia rápida fuera de la zona tropical.</p>
-          <ul>
-            <li><strong>Sol al sur:</strong> Hemisferio norte.</li>
-            <li><strong>Sol al norte:</strong> Hemisferio sur.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>3. Cobertura oficial</h3>
-          <p>Evita buscar países que no tienen Street View oficial.</p>
-          <ul>
-            <li>En África la cobertura es puntual (Sudáfrica, Botsuana, Kenia, Ghana, Senegal, etc.).</li>
-            <li>No pierdas tiempo en países sin cobertura habitual.</li>
-          </ul>
-        </article>
+    <section class="level-banner" id="levelBanner"></section>
+
+    <section class="cards-grid" id="cardsGrid"></section>
+
+    <section class="practice-box" id="practiceBox" aria-live="polite">
+      <div class="practice-top">
+        <span class="practice-topic" id="practiceTopic">Práctica</span>
+        <button class="btn-close" id="closePracticeBtn" type="button">Cerrar práctica</button>
       </div>
 
-      <div class="checklist-box">
-        <div class="checklist-header">
-          <h2>Checklist — Nivel 1</h2>
-          <button class="btn btn-subtle" id="resetChecks" type="button">Reiniciar marcas</button>
-        </div>
-        <label class="check-item">
-          <input type="checkbox" data-id="l1-1" />
-          <span>Comprobé el lado de conducción antes de moverme en 10 rondas.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-id="l1-2" />
-          <span>Ubiqué el sol (norte o sur) usando la brújula del mapa.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-id="l1-3" />
-          <span>Descarté países sin cobertura en una ronda africana o asiática.</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- NIVEL 2 -->
-    <section id="lvl2" class="panel">
-      <div class="grid">
-        <article class="card">
-          <h3>Alfabetos rápidos</h3>
-          <p>No necesitas traducir: identifica el sistema de escritura en un vistazo.</p>
-          <ul>
-            <li><strong>Cirílico:</strong> Rusia, Ucrania, Bulgaria, Serbia, Mongolia, Kazajistán.</li>
-            <li><strong>Latino con tildes/signos:</strong> Europa occidental, central o Latinoamérica.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Letras clave en Europa</h3>
-          <p>Un carácter especial suele reducir el país a 1–3 opciones.</p>
-          <ul>
-            <li><code>ø</code>, <code>æ</code>, <code>å</code> → Dinamarca o Noruega.</li>
-            <li><code>ł</code>, <code>ą</code>, <code>ę</code>, <code>ż</code> → Polonia.</li>
-            <li><code>ă</code>, <code>â</code>, <code>î</code>, <code>ș</code>, <code>ț</code> → Rumanía.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Dominios web (.es, .de, .br...)</h3>
-          <p>Fíjate en furgonetas, tiendas, carteles y anuncios en la calle.</p>
-          <ul>
-            <li><code>.de</code> Alemania, <code>.nl</code> Países Bajos, <code>.pl</code> Polonia.</li>
-            <li><code>.br</code> Brasil, <code>.ar</code> Argentina, <code>.cl</code> Chile, <code>.za</code> Sudáfrica.</li>
-          </ul>
-        </article>
+      <div class="country-box">
+        <span class="country-label">País en Google Maps</span>
+        <span class="country-name" id="countryName">Australia</span>
       </div>
 
-      <div class="checklist-box">
-        <div class="checklist-header">
-          <h2>Checklist — Nivel 2</h2>
-        </div>
-        <label class="check-item">
-          <input type="checkbox" data-id="l2-1" />
-          <span>Reconocí escritura cirílica sin confundirla con texto latino.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-id="l2-2" />
-          <span>Usé caracteres especiales (<code>ø</code>, <code>ł</code>, <code>ș</code>, etc.) para acotar países.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-id="l2-3" />
-          <span>Encontré un dominio web en un cartel o vehículo para confirmar país.</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- NIVEL 3 -->
-    <section id="lvl3" class="panel">
-      <div class="grid">
-        <article class="card">
-          <h3>Líneas de carretera</h3>
-          <p>El color y patrón de las líneas ayudan a separar regiones.</p>
-          <ul>
-            <li><strong>Amarillo frecuente:</strong> América (EE. UU., Canadá, Latinoamérica).</li>
-            <li><strong>Blanco predominante:</strong> Gran parte de Europa (con excepciones).</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Matrículas</h3>
-          <p>Observa la forma y las franjas laterales de las placas.</p>
-          <ul>
-            <li><strong>Franja azul izquierda:</strong> Unión Europea.</li>
-            <li><strong>Franjas azules a ambos lados:</strong> Italia, Francia o Albania.</li>
-            <li><strong>Amarilla trasera / blanca delantera:</strong> Reino Unido.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Coche de Google</h3>
-          <p>A veces el propio vehículo da la pista principal.</p>
-          <ul>
-            <li>Barras en el techo o cinta/snorkel en zonas concretas (ej. Ghana, Kenia).</li>
-            <li>Antena trasera visible en ciertos países (ej. Rusia o Malasia).</li>
-          </ul>
-        </article>
+      <div class="side-actions">
+        <button class="btn-side" id="leftSideBtn" type="button" data-side="left">Izquierda</button>
+        <button class="btn-side" id="rightSideBtn" type="button" data-side="right">Derecha</button>
       </div>
 
-      <div class="checklist-box">
-        <div class="checklist-header">
-          <h2>Checklist — Nivel 3</h2>
-        </div>
-        <label class="check-item">
-          <input type="checkbox" data-id="l3-1" />
-          <span>Combiné líneas de carretera y matrículas antes de poner el pin.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-id="l3-2" />
-          <span>Revisé el coche de Google cuando no había carteles cerca.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-id="l3-3" />
-          <span>Completé un calentamiento de 10 minutos antes de jugar.</span>
-        </label>
+      <div class="next-wrap" id="nextWrap">
+        <button class="btn-next" id="nextBtn" type="button">Siguiente</button>
       </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "georuta_checks_v1";
-    const THEME_KEY = "georuta_theme_v1";
+    const DRIVING_COUNTRIES = [
+      { country: "Australia", side: "left" },
+      { country: "Reino Unido", side: "left" }
+    ];
 
-    // Pestañas de niveles
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".panel");
+    const LEVELS_DATA = {
+      1: {
+        title: "Nivel 1 — Fundamentos rápidos",
+        description: "Lo primero que debes mirar en los primeros segundos para descartar medio mapa.",
+        cards: [
+          {
+            id: "driving-side",
+            title: "Lado de conducción",
+            text: "Fíjate en qué lado de la calzada circulan los coches y hacia dónde apuntan las señales para separar países de izquierda y derecha.",
+            practiceLabel: "Practicar"
+          },
+          {
+            id: "language-script",
+            title: "Idioma y alfabeto",
+            text: "Cirílico, griego, árabe, caracteres asiáticos o tildes específicas reducen el mundo al instante.",
+            practiceLabel: "Practicar"
+          },
+          {
+            id: "sun-hemisphere",
+            title: "Sol y hemisferio",
+            text: "Observa la orientación de las sombras y la vegetación para distinguir hemisferio norte o sur en rondas rápidas.",
+            practiceLabel: "Practicar"
+          }
+        ]
+      },
+      2: {
+        title: "Nivel 2 — Entorno y carreteras",
+        description: "Marcas viales, postes y paisajes que ayudan a acotar la región.",
+        cards: [
+          {
+            id: "road-lines",
+            title: "Líneas y arcenes",
+            text: "El color de las líneas centrales y laterales varía mucho entre países y regiones.",
+            practiceLabel: "Practicar"
+          },
+          {
+            id: "poles-signs",
+            title: "Postes y señales",
+            text: "El material y el diseño de los postes eléctricos o señales dan pistas muy fiables.",
+            practiceLabel: "Practicar"
+          },
+          {
+            id: "landscape-climate",
+            title: "Paisaje y suelo",
+            text: "El color de la tierra, el tipo de bosque o la aridez ayudan a cerrar el círculo.",
+            practiceLabel: "Practicar"
+          }
+        ]
+      },
+      3: {
+        title: "Nivel 3 — Detalles finos",
+        description: "Pistas específicas para subir precisión y ganar rondas ajustadas.",
+        cards: [
+          {
+            id: "google-car",
+            title: "Coche de Google / meta",
+            text: "Baca, barras, cinta o desenfoque del vehículo en ciertas coberturas de Street View.",
+            practiceLabel: "Practicar"
+          },
+          {
+            id: "license-plates",
+            title: "Matrículas y códigos",
+            text: "Franjas laterales, formato o colores de matrículas cuando se distinguen.",
+            practiceLabel: "Practicar"
+          },
+          {
+            id: "architecture-utility",
+            title: "Arquitectura y mobiliario",
+            text: "Techos, vallas, pasos de peatones y farolas características de cada zona.",
+            practiceLabel: "Practicar"
+          }
+        ]
+      }
+    };
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.dataset.tab;
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(targetId).classList.add("active");
+    let currentLevel = 1;
+    let currentItem = null;
+
+    const themeBtn = document.getElementById("themeBtn");
+    const levelTabs = document.querySelectorAll(".level-tab");
+    const levelBanner = document.getElementById("levelBanner");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const practiceBox = document.getElementById("practiceBox");
+    const practiceTopic = document.getElementById("practiceTopic");
+    const closePracticeBtn = document.getElementById("closePracticeBtn");
+    const countryName = document.getElementById("countryName");
+    const leftSideBtn = document.getElementById("leftSideBtn");
+    const rightSideBtn = document.getElementById("rightSideBtn");
+    const nextWrap = document.getElementById("nextWrap");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function applyTheme(mode) {
+      if (mode === "light") {
+        document.body.classList.add("light-mode");
+        themeBtn.textContent = "Modo oscuro";
+      } else {
+        document.body.classList.remove("light-mode");
+        themeBtn.textContent = "Modo claro";
+      }
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.body.classList.contains("light-mode") ? "dark" : "light";
+      applyTheme(next);
+    });
+
+    function renderLevel(level) {
+      currentLevel = level;
+      levelTabs.forEach((tab) => {
+        tab.classList.toggle("active", Number(tab.dataset.level) === level);
+      });
+
+      const data = LEVELS_DATA[level];
+      levelBanner.innerHTML = `
+        <h2>${data.title}</h2>
+        <p>${data.description}</p>
+      `;
+
+      cardsGrid.innerHTML = data.cards
+        .map(
+          (card) => `
+            <article class="card">
+              <div class="card-content">
+                <h3>${card.title}</h3>
+                <p>${card.text}</p>
+              </div>
+              <button
+                class="btn-practice"
+                type="button"
+                data-topic-id="${card.id}"
+                data-topic-title="${card.title}"
+              >${card.practiceLabel}</button>
+            </article>
+          `
+        )
+        .join("");
+
+      cardsGrid.querySelectorAll(".btn-practice").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openPractice(btn.dataset.topicId, btn.dataset.topicTitle);
+        });
+      });
+    }
+
+    function loadCountry() {
+      const next =
+        DRIVING_COUNTRIES.find((item) => item.country !== (currentItem && currentItem.country)) ||
+        DRIVING_COUNTRIES[0];
+      currentItem = next;
+      countryName.textContent = currentItem.country;
+
+      [leftSideBtn, rightSideBtn].forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove("correct", "wrong");
+      });
+      nextWrap.classList.remove("visible");
+    }
+
+    function handleSideClick(btn, chosenSide) {
+      if (!currentItem) return;
+      [leftSideBtn, rightSideBtn].forEach((b) => (b.disabled = true));
+
+      if (chosenSide === currentItem.side) {
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      nextWrap.classList.add("visible");
+    }
+
+    leftSideBtn.addEventListener("click", () => handleSideClick(leftSideBtn, "left"));
+    rightSideBtn.addEventListener("click", () => handleSideClick(rightSideBtn, "right"));
+    nextBtn.addEventListener("click", loadCountry);
+
+    function openPractice(topicId, topicTitle) {
+      practiceTopic.textContent = `Nivel ${currentLevel} · ${topicTitle}`;
+      practiceBox.classList.add("active");
+      loadCountry();
+      practiceBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    closePracticeBtn.addEventListener("click", () => {
+      practiceBox.classList.remove("active");
+    });
+
+    levelTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        renderLevel(Number(tab.dataset.level));
       });
     });
 
-    // Modo oscuro / claro
-    const themeToggle = document.getElementById("themeToggle");
-
-    function readSavedTheme() {
-      try {
-        return localStorage.getItem(THEME_KEY) || "dark";
-      } catch {
-        return "dark";
-      }
-    }
-
-    function writeSavedTheme(theme) {
-      try {
-        localStorage.setItem(THEME_KEY, theme);
-      } catch {
-        // Ignorar si el navegador bloquea almacenamiento local
-      }
-    }
-
-    function applyTheme(theme) {
-      const isLight = theme === "light";
-      document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
-      document.body.classList.toggle("light-mode", isLight);
-      themeToggle.textContent = isLight ? "Modo oscuro" : "Modo claro";
-      themeToggle.setAttribute("aria-pressed", String(isLight));
-      writeSavedTheme(isLight ? "light" : "dark");
-    }
-
-    applyTheme(readSavedTheme());
-
-    themeToggle.addEventListener("click", () => {
-      const isCurrentlyLight = document.documentElement.getAttribute("data-theme") === "light";
-      applyTheme(isCurrentlyLight ? "dark" : "light");
-    });
-
-    // Checklist con persistencia
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-id]');
-    const progressLabel = document.getElementById("progressLabel");
-    const progressPercent = document.getElementById("progressPercent");
-    const progressFill = document.getElementById("progressFill");
-    const resetBtn = document.getElementById("resetChecks");
-
-    function loadChecks() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch {
-        return {};
-      }
-    }
-
-    function saveChecks(state) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // Ignorar si el navegador bloquea almacenamiento local
-      }
-    }
-
-    function updateProgress() {
-      const total = checkboxes.length;
-      const checked = Array.from(checkboxes).filter((cb) => cb.checked).length;
-      const pct = total ? Math.round((checked / total) * 100) : 0;
-
-      progressLabel.textContent = `Progreso de tu checklist: ${checked} / ${total} completados`;
-      progressPercent.textContent = `${pct}%`;
-      progressFill.style.width = `${pct}%`;
-
-      checkboxes.forEach((cb) => {
-        cb.closest(".check-item").classList.toggle("done", cb.checked);
-      });
-    }
-
-    const initialState = loadChecks();
-    checkboxes.forEach((cb) => {
-      cb.checked = Boolean(initialState[cb.dataset.id]);
-      cb.addEventListener("change", () => {
-        const currentState = loadChecks();
-        currentState[cb.dataset.id] = cb.checked;
-        saveChecks(currentState);
-        updateProgress();
-      });
-    });
-
-    resetBtn.addEventListener("click", () => {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignorar si el navegador bloquea almacenamiento local
-      }
-      checkboxes.forEach((cb) => {
-        cb.checked = false;
-      });
-      updateProgress();
-    });
-
-    updateProgress();
+    renderLevel(1);
   </script>
 </body>
 </html>
