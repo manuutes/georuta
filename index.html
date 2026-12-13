@@ -1,1 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoRuta v2</title>
+  <style>
+    :root {
+      --bg: #111827;
+      --surface: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #374151;
+      --accent: #10b981;
+    }
 
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Estilos de cabecera, niveles, tarjetas y práctica por definir */
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="topBar">
+      <div>
+        <h1>GeoRuta</h1>
+        <p>v2</p>
+      </div>
+      <button id="themeToggle" type="button">Tema</button>
+    </header>
+
+    <nav id="levelNav" aria-label="Niveles">
+      <button type="button" data-level="1">Nivel 1</button>
+      <button type="button" data-level="2">Nivel 2</button>
+      <button type="button" data-level="3">Nivel 3</button>
+    </nav>
+
+    <main id="mainContent">
+      <section id="cardsSection"></section>
+      <section id="practiceSection"></section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      level: 1,
+      lightMode: false
+    };
+
+    const themeToggle = document.getElementById("themeToggle");
+    const levelButtons = document.querySelectorAll("#levelNav button");
+    const cardsSection = document.getElementById("cardsSection");
+    const practiceSection = document.getElementById("practiceSection");
+
+    themeToggle.addEventListener("click", () => {
+      state.lightMode = !state.lightMode;
+      document.body.classList.toggle("light", state.lightMode);
+    });
+
+    levelButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.level = Number(btn.dataset.level);
+        render();
+      });
+    });
+
+    function render() {
+      cardsSection.innerHTML = "";
+      practiceSection.innerHTML = "";
+    }
+
+    render();
+  </script>
+</body>
+</html>
