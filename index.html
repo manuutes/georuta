@@ -12,6 +12,7 @@
       --muted: #94a3b8;
       --border: #334155;
       --accent: #10b981;
+      --divider: #ffffff;
     }
 
     body.light {
@@ -21,6 +22,7 @@
       --muted: #475569;
       --border: #cbd5e1;
       --accent: #059669;
+      --divider: #0f172a;
     }
 
     * {
@@ -33,7 +35,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 175vh;
       overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
     }
@@ -102,7 +104,7 @@
     .page {
       max-width: 920px;
       margin: -8px auto 0;
-      padding: 0 20px 56px;
+      padding: 0 20px 160px;
       position: relative;
       z-index: 2;
     }
@@ -129,9 +131,20 @@
       line-height: 1.5;
     }
 
+    .section-divider {
+      width: 72px;
+      height: 2px;
+      background: var(--divider);
+      border-radius: 999px;
+      margin-top: 14px;
+      opacity: 0.85;
+      transition: background 0.25s ease;
+    }
+
     #content {
       width: 100%;
-      margin-top: 28px;
+      margin-top: 32px;
+      min-height: 900px;
     }
   </style>
 </head>
@@ -146,6 +159,7 @@
     <header class="hero">
       <h1 class="hero-title">GeoRuta</h1>
       <p class="hero-subtitle">Tu sitio web de confianza para mejorar en GeoGuessr</p>
+      <div class="section-divider" aria-hidden="true"></div>
 
       <main id="content"></main>
     </header>
