@@ -172,7 +172,6 @@
       font-size: 0.96rem;
     }
 
-    /* Buscador y filtros */
     .search-controls {
       display: flex;
       flex-wrap: wrap;
@@ -235,6 +234,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      text-decoration: none;
+      color: inherit;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
@@ -284,7 +285,14 @@
       color: var(--text);
     }
 
-    /* Guías esenciales */
+    .card-more {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     .guides-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
@@ -313,7 +321,6 @@
       color: var(--muted);
     }
 
-    /* Entrenador rápido */
     .quiz-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -411,7 +418,6 @@
       cursor: pointer;
     }
 
-    /* Checklist final */
     .checklist {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -451,11 +457,10 @@
       <div class="section-divider" aria-hidden="true"></div>
 
       <main id="content">
-        <!-- 1. Buscador de pistas por país -->
         <section>
           <div class="section-header">
-            <h2 class="section-title">Buscador de pistas por país</h2>
-            <p class="section-desc">Filtra por nombre, dominio, matrícula o detalle visual para identificar cualquier ronda rápido.</p>
+            <h2 class="section-title">Guías por país</h2>
+            <p class="section-desc">Pulsa en cualquier país para abrir su ficha completa con bolardos, postes, señales y trucos regionales.</p>
           </div>
 
           <div class="search-controls">
@@ -463,7 +468,7 @@
               type="text"
               id="searchInput"
               class="search-input"
-              placeholder="Ej: .br, amarilla, izquierda, bolardo, Australia..."
+              placeholder="Ej: España, .br, amarilla, izquierda, bolardo..."
             />
             <div class="filter-pills" id="regionFilters">
               <button class="pill-btn active" data-region="Todos" type="button">Todos</button>
@@ -478,7 +483,6 @@
           <div class="cards-grid" id="countriesGrid"></div>
         </section>
 
-        <!-- 2. Pilares para reconocer el mapa -->
         <section>
           <div class="section-header">
             <h2 class="section-title">Las 4 claves que más puntos dan</h2>
@@ -505,7 +509,6 @@
           </div>
         </section>
 
-        <!-- 3. Entrenamiento rápido de pistas -->
         <section>
           <div class="section-header">
             <h2 class="section-title">Entrenador rápido de pistas</h2>
@@ -526,7 +529,6 @@
           </div>
         </section>
 
-        <!-- 4. Checklist antes de adivinar -->
         <section>
           <div class="section-header">
             <h2 class="section-title">Checklist de 10 segundos antes de marcar</h2>
@@ -546,92 +548,23 @@
     </header>
   </div>
 
+  <script src="./paises.js"></script>
   <script>
-    // Cambio de tema
     const themeBtn = document.getElementById("themeBtn");
-    let isLight = false;
+    let isLight = localStorage.getItem("georuta-theme") === "light";
+
+    function applyTheme() {
+      document.body.classList.toggle("light", isLight);
+      themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
+    }
 
     themeBtn.addEventListener("click", () => {
       isLight = !isLight;
-      document.body.classList.toggle("light", isLight);
-      themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
+      localStorage.setItem("georuta-theme", isLight ? "light" : "dark");
+      applyTheme();
     });
 
-    // Base de datos de países
-    const countries = [
-      {
-        name: "España",
-        region: "Europa",
-        domain: ".es",
-        drive: "Derecha",
-        plate: "Blanca con banda azul UE",
-        tip: "Señales de paso de peatones con 8 franjas blancas, bolardos blancos con franja amarilla/naranja y arquitectura mediterránea o norteña muy marcada."
-      },
-      {
-        name: "Francia",
-        region: "Europa",
-        domain: ".fr",
-        drive: "Derecha",
-        plate: "Blanca con dos bandas azules",
-        tip: "Bolardos blancos con cuello rojo o gris y placas azules de nombres de calle en esquinas. Muy común ver carteles con prefijo D o N."
-      },
-      {
-        name: "Brasil",
-        region: "América",
-        domain: ".br",
-        drive: "Derecha",
-        plate: "Blanca (Mercosur banda azul)",
-        tip: "Tierra rojiza intensa, parte trasera de las señales pintada de negro y postes de hormigón rectangulares con escalones."
-      },
-      {
-        name: "Japón",
-        region: "Asia",
-        domain: ".jp",
-        drive: "Izquierda",
-        plate: "Blanca o amarilla (kei cars)",
-        tip: "Cámara baja típica de Japón, bolardos con reflectores circulares naranjas, kanjis y bandas negras/amarillas en la base de los postes."
-      },
-      {
-        name: "Australia",
-        region: "Oceanía",
-        domain: ".au",
-        drive: "Izquierda",
-        plate: "Blanca (varía por estado)",
-        tip: "Bolardos blancos finos con reflectante rojo a la izquierda y blanco a la derecha, eucaliptos y señales de velocidad negras sobre blanco."
-      },
-      {
-        name: "Sudáfrica",
-        region: "África",
-        domain: ".za",
-        drive: "Izquierda",
-        plate: "Blanca (varía por provincia)",
-        tip: "Líneas exteriores de la carretera amarillas continuas, señalización en inglés/afrikáans y vegetación seca tipo sabana o fynbos."
-      },
-      {
-        name: "Polonia",
-        region: "Europa",
-        domain: ".pl",
-        drive: "Derecha",
-        plate: "Blanca con banda azul UE",
-        tip: "Postes de hormigón con huecos largos, letras como Ł, Ż, Ś y bolardos blancos con franja roja inclinada y número de carretera."
-      },
-      {
-        name: "México",
-        region: "América",
-        domain: ".mx",
-        drive: "Derecha",
-        plate: "Blanca con detalles de estado",
-        tip: "Postes octogonales de hormigón, señal de ALTO roja octogonal y muros pintados con propaganda política o comercial."
-      },
-      {
-        name: "Finlandia",
-        region: "Europa",
-        domain: ".fi",
-        drive: "Derecha",
-        plate: "Blanca con banda azul UE",
-        tip: "Palabras largas con muchas vocales dobles (aa, ee, ii, ä, ö), bosques densos de abedules y señales de peatones con borde amarillo."
-      }
-    ];
+    applyTheme();
 
     const countriesGrid = document.getElementById("countriesGrid");
     const searchInput = document.getElementById("searchInput");
@@ -640,9 +573,9 @@
 
     function renderCountries() {
       const query = searchInput.value.trim().toLowerCase();
-      const filtered = countries.filter((item) => {
+      const filtered = PAISES_DATA.filter((item) => {
         const matchesRegion = activeRegion === "Todos" || item.region === activeRegion;
-        const text = `${item.name} ${item.region} ${item.domain} ${item.drive} ${item.plate} ${item.tip}`.toLowerCase();
+        const text = `${item.name} ${item.region} ${item.domain} ${item.drive} ${item.plate} ${item.summary}`.toLowerCase();
         return matchesRegion && text.includes(query);
       });
 
@@ -654,7 +587,7 @@
       countriesGrid.innerHTML = filtered
         .map(
           (c) => `
-          <article class="card">
+          <a class="card" href="./pais.html?id=${c.id}">
             <div class="card-top">
               <span class="card-country">${c.name}</span>
               <span class="badge">${c.region}</span>
@@ -664,8 +597,9 @@
               <span class="meta-tag">Conduce: ${c.drive}</span>
               <span class="meta-tag">${c.plate}</span>
             </div>
-            <p class="card-tip">${c.tip}</p>
-          </article>
+            <p class="card-tip">${c.summary}</p>
+            <span class="card-more">Abrir guía completa →</span>
+          </a>
         `
         )
         .join("");
@@ -683,7 +617,6 @@
 
     renderCountries();
 
-    // Entrenador rápido
     const quizQuestions = [
       {
         category: "Coche de Google",
