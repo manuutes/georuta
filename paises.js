@@ -1,18 +1,28 @@
 const PAISES_DATA = [
-  {
+{
     id: "espana",
     name: "España",
     region: "Europa",
     domain: ".es",
     drive: "Derecha",
-    plate: "Blanca con banda azul UE",
+    plates: "Blanca con banda azul UE",
     language: "Español (y cooficiales: catalán, gallego, euskera)",
     summary: "Pasos de peatones con 8 franjas blancas, bolardos blancos con franja amarilla o naranja y arquitectura mediterránea o atlántica muy reconocible.",
     bollards: "Bolardos blancos rectangulares o cilíndricos con banda reflectante amarilla/naranja en la parte superior.",
     poles: "Postes de madera o de hormigón rectangular con agujeros; cables eléctricos cruzando fachadas en pueblos.",
     signs: "Señal de paso de peatones con 8 rayas (en casi toda Europa son 5). Carteles de autovía azules (A-) y nacionales rojas (N-).",
-    images: [./img/espana-bolardo1.png]
-    [./img/espana-bolardo2.png],
+    images: [
+      {
+        src: "./img/espana-bolardo1.png",
+        alt: "Bolardo de carretera en España visto por delante",
+        caption: "Vista por delante"
+      },
+      {
+        src: "./img/espana-bolardo2.png",
+        alt: "Bolardo de carretera en España visto por detrás",
+        caption: "Vista por detrás"
+      }
+    ],
     tips: [
       "En el norte (Galicia, Asturias, Cantabria, País Vasco) el paisaje es muy verde, húmedo y con tejados de teja oscura o pizarra.",
       "En el centro y sur predominan campos de olivos, tierra ocre y pueblos encalados en blanco (Andalucía, Extremadura, Castilla-La Mancha).",
