@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoRuta v2</title>
+  <title>GeoRuta</title>
   <style>
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
+      --surface-hover: #263348;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
       --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
       --divider: #ffffff;
     }
 
     body.light {
       --bg: #f8fafc;
       --surface: #ffffff;
+      --surface-hover: #f1f5f9;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
       --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
       --divider: #0f172a;
     }
 
@@ -35,7 +39,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 175vh;
+      min-height: 200vh;
       overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
     }
@@ -102,9 +106,9 @@
     }
 
     .page {
-      max-width: 920px;
+      max-width: 1020px;
       margin: -8px auto 0;
-      padding: 0 20px 160px;
+      padding: 0 20px 180px;
       position: relative;
       z-index: 2;
     }
@@ -143,8 +147,293 @@
 
     #content {
       width: 100%;
-      margin-top: 32px;
-      min-height: 1500px;
+      margin-top: 42px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Buscador y filtros */
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-country {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .meta-tag {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+    }
+
+    .card-tip {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Guías esenciales */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .guide-card p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Entrenador rápido */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .quiz-score {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .quiz-clue {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .option-btn.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .option-btn.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 36px;
+    }
+
+    .quiz-feedback {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .next-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checklist final */
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .check-dot {
+      color: var(--accent);
+      font-weight: 800;
     }
   </style>
 </head>
@@ -161,11 +450,104 @@
       <p class="hero-subtitle">Tu sitio web de confianza para mejorar en GeoGuessr</p>
       <div class="section-divider" aria-hidden="true"></div>
 
-      <main id="content"></main>
+      <main id="content">
+        <!-- 1. Buscador de pistas por país -->
+        <section>
+          <div class="section-header">
+            <h2 class="section-title">Buscador de pistas por país</h2>
+            <p class="section-desc">Filtra por nombre, dominio, matrícula o detalle visual para identificar cualquier ronda rápido.</p>
+          </div>
+
+          <div class="search-controls">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Ej: .br, amarilla, izquierda, bolardo, Australia..."
+            />
+            <div class="filter-pills" id="regionFilters">
+              <button class="pill-btn active" data-region="Todos" type="button">Todos</button>
+              <button class="pill-btn" data-region="Europa" type="button">Europa</button>
+              <button class="pill-btn" data-region="América" type="button">América</button>
+              <button class="pill-btn" data-region="Asia" type="button">Asia</button>
+              <button class="pill-btn" data-region="Oceanía" type="button">Oceanía</button>
+              <button class="pill-btn" data-region="África" type="button">África</button>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="countriesGrid"></div>
+        </section>
+
+        <!-- 2. Pilares para reconocer el mapa -->
+        <section>
+          <div class="section-header">
+            <h2 class="section-title">Las 4 claves que más puntos dan</h2>
+            <p class="section-desc">Si no ves carteles con texto, mira directamente a estos cuatro elementos del entorno.</p>
+          </div>
+
+          <div class="guides-grid">
+            <article class="guide-card">
+              <h3>1. Postes eléctricos</h3>
+              <p>Los postes con agujeros cuadrados verticales delatan a Polonia, Hungría o Rumanía. En Brasil y México dominan los postes de hormigón escalonados.</p>
+            </article>
+            <article class="guide-card">
+              <h3>2. Bolardos de carretera</h3>
+              <p>Reflectante rojo y blanco con tapa inclinada en Austria; franja negra inclinada con punto naranja en Francia; blanco con franja roja doble en Australia.</p>
+            </article>
+            <article class="guide-card">
+              <h3>3. Matrículas y sentido</h3>
+              <p>Comprueba primero si conducen por la izquierda. Las matrículas amarillas completas distinguen rápido a Países Bajos, Luxemburgo o Reino Unido (trasera).</p>
+            </article>
+            <article class="guide-card">
+              <h3>4. Coche de Google y cielo</h3>
+              <p>Las barras de techo negras aparecen en lugares como Ghana (con cinta negra), Guatemala o Kirguistán. La antena corta y el difuminado también ayudan.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. Entrenamiento rápido de pistas -->
+        <section>
+          <div class="section-header">
+            <h2 class="section-title">Entrenador rápido de pistas</h2>
+            <p class="section-desc">Pon a prueba tu reconocimiento visual con situaciones reales de partida.</p>
+          </div>
+
+          <div class="quiz-box">
+            <div class="quiz-top">
+              <span class="quiz-tag" id="quizCategory">Pista de carretera</span>
+              <span class="quiz-score" id="quizScore">Aciertos: 0 / 0</span>
+            </div>
+            <p class="quiz-clue" id="quizClue"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-footer">
+              <p class="quiz-feedback" id="quizFeedback">Elige una opción para comprobar tu respuesta.</p>
+              <button class="next-btn" id="nextQuizBtn" type="button">Siguiente pista</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Checklist antes de adivinar -->
+        <section>
+          <div class="section-header">
+            <h2 class="section-title">Checklist de 10 segundos antes de marcar</h2>
+            <p class="section-desc">Repasa este orden mental cuando te quede poco tiempo en la ronda.</p>
+          </div>
+
+          <div class="checklist">
+            <div class="check-item"><span class="check-dot">01</span><span>Mira el sol: en el hemisferio norte suele caer al sur y viceversa.</span></div>
+            <div class="check-item"><span class="check-dot">02</span><span>Confirma el lado de circulación antes de pensar en el país.</span></div>
+            <div class="check-item"><span class="check-dot">03</span><span>Busca dominios web (.cz, .ee, .cl, .za) en furgonetas y tiendas.</span></div>
+            <div class="check-item"><span class="check-dot">04</span><span>Fíjate en las líneas de la carretera: amarillas centrales vs. blancas.</span></div>
+            <div class="check-item"><span class="check-dot">05</span><span>Observa el idioma y los caracteres especiales (ø, å, ß, ñ, ł, š).</span></div>
+            <div class="check-item"><span class="check-dot">06</span><span>Si estás en duda entre vecinos, usa arquitectura y vegetación.</span></div>
+          </div>
+        </section>
+      </main>
     </header>
   </div>
 
   <script>
+    // Cambio de tema
     const themeBtn = document.getElementById("themeBtn");
     let isLight = false;
 
@@ -174,6 +556,234 @@
       document.body.classList.toggle("light", isLight);
       themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
     });
+
+    // Base de datos de países
+    const countries = [
+      {
+        name: "España",
+        region: "Europa",
+        domain: ".es",
+        drive: "Derecha",
+        plate: "Blanca con banda azul UE",
+        tip: "Señales de paso de peatones con 8 franjas blancas, bolardos blancos con franja amarilla/naranja y arquitectura mediterránea o norteña muy marcada."
+      },
+      {
+        name: "Francia",
+        region: "Europa",
+        domain: ".fr",
+        drive: "Derecha",
+        plate: "Blanca con dos bandas azules",
+        tip: "Bolardos blancos con cuello rojo o gris y placas azules de nombres de calle en esquinas. Muy común ver carteles con prefijo D o N."
+      },
+      {
+        name: "Brasil",
+        region: "América",
+        domain: ".br",
+        drive: "Derecha",
+        plate: "Blanca (Mercosur banda azul)",
+        tip: "Tierra rojiza intensa, parte trasera de las señales pintada de negro y postes de hormigón rectangulares con escalones."
+      },
+      {
+        name: "Japón",
+        region: "Asia",
+        domain: ".jp",
+        drive: "Izquierda",
+        plate: "Blanca o amarilla (kei cars)",
+        tip: "Cámara baja típica de Japón, bolardos con reflectores circulares naranjas, kanjis y bandas negras/amarillas en la base de los postes."
+      },
+      {
+        name: "Australia",
+        region: "Oceanía",
+        domain: ".au",
+        drive: "Izquierda",
+        plate: "Blanca (varía por estado)",
+        tip: "Bolardos blancos finos con reflectante rojo a la izquierda y blanco a la derecha, eucaliptos y señales de velocidad negras sobre blanco."
+      },
+      {
+        name: "Sudáfrica",
+        region: "África",
+        domain: ".za",
+        drive: "Izquierda",
+        plate: "Blanca (varía por provincia)",
+        tip: "Líneas exteriores de la carretera amarillas continuas, señalización en inglés/afrikáans y vegetación seca tipo sabana o fynbos."
+      },
+      {
+        name: "Polonia",
+        region: "Europa",
+        domain: ".pl",
+        drive: "Derecha",
+        plate: "Blanca con banda azul UE",
+        tip: "Postes de hormigón con huecos largos, letras como Ł, Ż, Ś y bolardos blancos con franja roja inclinada y número de carretera."
+      },
+      {
+        name: "México",
+        region: "América",
+        domain: ".mx",
+        drive: "Derecha",
+        plate: "Blanca con detalles de estado",
+        tip: "Postes octogonales de hormigón, señal de ALTO roja octogonal y muros pintados con propaganda política o comercial."
+      },
+      {
+        name: "Finlandia",
+        region: "Europa",
+        domain: ".fi",
+        drive: "Derecha",
+        plate: "Blanca con banda azul UE",
+        tip: "Palabras largas con muchas vocales dobles (aa, ee, ii, ä, ö), bosques densos de abedules y señales de peatones con borde amarillo."
+      }
+    ];
+
+    const countriesGrid = document.getElementById("countriesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".pill-btn");
+    let activeRegion = "Todos";
+
+    function renderCountries() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = countries.filter((item) => {
+        const matchesRegion = activeRegion === "Todos" || item.region === activeRegion;
+        const text = `${item.name} ${item.region} ${item.domain} ${item.drive} ${item.plate} ${item.tip}`.toLowerCase();
+        return matchesRegion && text.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        countriesGrid.innerHTML = `<p class="section-desc">No hay coincidencias con esa búsqueda. Prueba con otra pista.</p>`;
+        return;
+      }
+
+      countriesGrid.innerHTML = filtered
+        .map(
+          (c) => `
+          <article class="card">
+            <div class="card-top">
+              <span class="card-country">${c.name}</span>
+              <span class="badge">${c.region}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-tag">Web: ${c.domain}</span>
+              <span class="meta-tag">Conduce: ${c.drive}</span>
+              <span class="meta-tag">${c.plate}</span>
+            </div>
+            <p class="card-tip">${c.tip}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", renderCountries);
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderCountries();
+      });
+    });
+
+    renderCountries();
+
+    // Entrenador rápido
+    const quizQuestions = [
+      {
+        category: "Coche de Google",
+        clue: "Ves barras de techo negras en el coche de Google y en la barra delantera derecha hay un trozo de cinta aislante negra.",
+        options: ["Ghana", "Kenia", "Nigeria", "Uganda"],
+        answer: "Ghana",
+        explanation: "La cinta negra en la barra delantera derecha del coche de Google es la pista más famosa de Ghana."
+      },
+      {
+        category: "Infraestructura",
+        clue: "Las señales de tráfico tienen la parte trasera completamente pintada de negro y la tierra del arcén es muy rojiza.",
+        options: ["Brasil", "Argentina", "Colombia", "Perú"],
+        answer: "Brasil",
+        explanation: "En Brasil las señales tienen el reverso negro y los postes suelen ser de hormigón con escalones."
+      },
+      {
+        category: "Carreteras",
+        clue: "Conducen por la izquierda y las líneas exteriores de los bordes de la carretera son amarillas continuas.",
+        options: ["Sudáfrica", "Reino Unido", "India", "Nueva Zelanda"],
+        answer: "Sudáfrica",
+        explanation: "En Sudáfrica (y países vecinos como Botsuana o Esuatini) las líneas exteriores son amarillas y se conduce por la izquierda."
+      },
+      {
+        category: "Idioma y señales",
+        clue: "Ves carteles con la letra 'Ł', matrículas europeas blancas y postes de hormigón con agujeros verticales.",
+        options: ["Polonia", "República Checa", "Lituania", "Eslovaquia"],
+        answer: "Polonia",
+        explanation: "La letra Ł junto con los postes de hormigón perforados identifica rápidamente a Polonia."
+      },
+      {
+        category: "Vehículos y cámara",
+        clue: "La cámara está situada más baja de lo normal, ves furgonetas pequeñas con matrícula amarilla y escritura en kanji.",
+        options: ["Japón", "Corea del Sur", "Taiwán", "Tailandia"],
+        answer: "Japón",
+        explanation: "La 'low cam' (cámara baja) y los kei cars con matrícula amarilla son clásicos de Japón."
+      }
+    ];
+
+    let currentQuiz = 0;
+    let score = 0;
+    let answered = 0;
+    let locked = false;
+
+    const quizCategory = document.getElementById("quizCategory");
+    const quizScore = document.getElementById("quizScore");
+    const quizClue = document.getElementById("quizClue");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const nextQuizBtn = document.getElementById("nextQuizBtn");
+
+    function loadQuiz() {
+      locked = false;
+      const q = quizQuestions[currentQuiz];
+      quizCategory.textContent = q.category;
+      quizClue.textContent = q.clue;
+      quizFeedback.textContent = "Elige una opción para comprobar tu respuesta.";
+      quizOptions.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(btn, opt));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedBtn, option) {
+      if (locked) return;
+      locked = true;
+      answered++;
+
+      const q = quizQuestions[currentQuiz];
+      const allBtns = quizOptions.querySelectorAll(".option-btn");
+
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === q.answer) {
+          b.classList.add("correct");
+        }
+      });
+
+      if (option === q.answer) {
+        score++;
+        quizFeedback.textContent = `¡Correcto! ${q.explanation}`;
+      } else {
+        selectedBtn.classList.add("wrong");
+        quizFeedback.textContent = `Era ${q.answer}. ${q.explanation}`;
+      }
+
+      quizScore.textContent = `Aciertos: ${score} / ${answered}`;
+    }
+
+    nextQuizBtn.addEventListener("click", () => {
+      currentQuiz = (currentQuiz + 1) % quizQuestions.length;
+      loadQuiz();
+    });
+
+    loadQuiz();
   </script>
 </body>
 </html>
