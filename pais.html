@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -172,10 +171,17 @@ HTML
 
     .photo-card img {
       width: 100%;
-      height: 185px;
-      object-fit: cover;
+      height: 220px;
+      object-fit: contain;
       display: block;
       background: var(--bg);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .photo-card img:hover {
+      opacity: 0.92;
+      transform: scale(1.015);
     }
 
     .photo-caption {
@@ -244,6 +250,60 @@ HTML
       color: var(--accent);
       font-weight: 800;
     }
+
+    /* Visor a pantalla grande */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.92);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      cursor: default;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 80vw;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
   </style>
 </head>
 <body>
@@ -253,6 +313,12 @@ HTML
   </nav>
 
   <main class="container" id="countryContainer"></main>
+
+  <div id="imageLightbox" class="lightbox" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
 
   <script src="./paises.js"></script>
   <script>
@@ -309,6 +375,8 @@ HTML
         `
         : "";
 
+      const plateValue = country.plates || country.plate || "—";
+
       container.innerHTML = `
         <header class="country-header">
           <span class="region-badge">${country.region}</span>
@@ -329,7 +397,7 @@ HTML
           </div>
           <div class="fact-box">
             <span class="fact-label">Matrícula</span>
-            <span class="fact-value">${country.plate}</span>
+            <span class="fact-value">${plateValue}</span>
           </div>
           <div class="fact-box">
             <span class="fact-label">Idioma</span>
@@ -371,6 +439,42 @@ HTML
         </section>
       `;
     }
+
+    const lightbox = document.getElementById("imageLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeBtn = document.getElementById("lightboxClose");
+
+    container.addEventListener("click", (event) => {
+      const clickedImg = event.target.closest(".photo-card img");
+      if (!clickedImg) return;
+
+      const card = clickedImg.closest(".photo-card");
+      const captionEl = card ? card.querySelector(".photo-caption") : null;
+
+      lightboxImg.src = clickedImg.currentSrc || clickedImg.src;
+      lightboxImg.alt = clickedImg.alt || "";
+      lightboxCaption.textContent = (captionEl && captionEl.textContent.trim()) || clickedImg.alt || "";
+
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      }
+    });
   </script>
 </body>
 </html>
