@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de País - GeoRuta</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --divider: #ffffff;
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --divider: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .top-nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link,
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .back-link:hover,
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto 0;
+      padding: 0 20px 96px;
+    }
+
+    .country-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .region-badge {
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .country-title {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .country-summary {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1.5px;
+      background: var(--divider);
+      opacity: 0.2;
+      margin: 24px 0 32px;
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .fact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .fact-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-card h2 {
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .detail-card p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .tips-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .tips-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tips-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .tip-bullet {
+      color: var(--accent);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="back-link" href="./index.html">← Volver a GeoRuta</a>
+    <button class="theme-btn" id="themeBtn" type="button">Modo claro</button>
+  </nav>
+
+  <main class="container" id="countryContainer"></main>
+
+  <script src="./paises.js"></script>
+  <script>
+    // Tema claro/oscuro persistente entre páginas
+    const themeBtn = document.getElementById("themeBtn");
+    let isLight = localStorage.getItem("georuta-theme") === "light";
+
+    function applyTheme() {
+      document.body.classList.toggle("light", isLight);
+      themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      isLight = !isLight;
+      localStorage.setItem("georuta-theme", isLight ? "light" : "dark");
+      applyTheme();
+    });
+
+    applyTheme();
+
+    // Cargar país según ?id=...
+    const params = new URLSearchParams(window.location.search);
+    const countryId = params.get("id");
+    const country = PAISES_DATA.find((p) => p.id === countryId);
+    const container = document.getElementById("countryContainer");
+
+    if (!country) {
+      container.innerHTML = `
+        <div class="country-header">
+          <h1 class="country-title">País no encontrado</h1>
+          <p class="country-summary">No hemos encontrado ese país en la base de datos. Vuelve al inicio para elegir uno disponible.</p>
+        </div>
+      `;
+    } else {
+      document.title = `${country.name} - GeoRuta`;
+      container.innerHTML = `
+        <header class="country-header">
+          <span class="region-badge">${country.region}</span>
+          <h1 class="country-title">${country.name}</h1>
+          <p class="country-summary">${country.summary}</p>
+        </header>
+
+        <div class="divider"></div>
+
+        <section class="quick-facts">
+          <div class="fact-box">
+            <span class="fact-label">Dominio web</span>
+            <span class="fact-value">${country.domain}</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Circulación</span>
+            <span class="fact-value">${country.drive}</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Matrícula</span>
+            <span class="fact-value">${country.plate}</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Idioma</span>
+            <span class="fact-value">${country.language}</span>
+          </div>
+        </section>
+
+        <section class="details-grid">
+          <article class="detail-card">
+            <h2>Bolardos y hitos</h2>
+            <p>${country.bollards}</p>
+          </article>
+          <article class="detail-card">
+            <h2>Postes eléctricos</h2>
+            <p>${country.poles}</p>
+          </article>
+          <article class="detail-card">
+            <h2>Señalización y carreteras</h2>
+            <p>${country.signs}</p>
+          </article>
+        </section>
+
+        <section class="tips-section">
+          <h2>Trucos clave para acertar la región en ${country.name}</h2>
+          <ul class="tips-list">
+            ${country.tips
+              .map(
+                (tip) => `
+              <li>
+                <span class="tip-bullet">•</span>
+                <span>${tip}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </section>
+      `;
+    }
+  </script>
+</body>
+</html>
