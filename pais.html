@@ -273,14 +273,15 @@
 
     const params = new URLSearchParams(window.location.search);
     const countryId = params.get("id");
-    const country = PAISES_DATA.find((p) => p.id === countryId);
+    const list = typeof PAISES_DATA !== "undefined" ? PAISES_DATA : [];
+    const country = list.find((p) => p.id === countryId);
     const container = document.getElementById("countryContainer");
 
     if (!country) {
       container.innerHTML = `
         <div class="country-header">
           <h1 class="country-title">País no encontrado</h1>
-          <p class="country-summary">No hemos encontrado ese país en la base de datos. Vuelve al inicio para elegir uno disponible.</p>
+          <p class="country-summary">No se ha encontrado un país válido en la dirección. Vuelve a GeoRuta y selecciona una tarjeta de país.</p>
         </div>
       `;
     } else {
@@ -297,7 +298,7 @@
                   (img) => `
                 <figure class="photo-card">
                   <img src="${img.src}" alt="${img.alt || country.name}" loading="lazy" />
-                  <figcaption class="photo-caption">\${img.caption || ""}</figcaption>
+                  <figcaption class="photo-caption">${img.caption || ""}</figcaption>
                 </figure>
               `
                 )
@@ -359,3 +360,16 @@
               .map(
                 (tip) => `
               <li>
+                <span class="tip-bullet">•</span>
+                <span>${tip}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </section>
+      `;
+    }
+  </script>
+</body>
+</html>
