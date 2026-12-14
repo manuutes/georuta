@@ -15,12 +15,22 @@ const PAISES_DATA = [
       {
         src: "./img/espana-bolardo1.png",
         alt: "Bolardo de carretera en España visto por delante",
-        caption: "Vista por delante"
+        caption: "Bolardo: vista por delante"
       },
       {
         src: "./img/espana-bolardo2.png",
         alt: "Bolardo de carretera en España visto por detrás",
-        caption: "Vista por detrás"
+        caption: "Bolardo: vista por detrás"
+      },
+      {
+        src: "./img/espana-postes2.jpg",
+        alt: "Poste rectangular de hormigón con huecos en camino rural junto a olivar",
+        caption: "Poste de hormigón con huecos"
+      },
+      {
+        src: "./img/espana-postes1.jpg",
+        alt: "Torre metálica de alta tensión en zona abierta",
+        caption: "Torre eléctrica metálica"
       }
     ],
     tips: [
