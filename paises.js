@@ -11,7 +11,7 @@ const PAISES_DATA = [
     bollards: "Bolardos blancos rectangulares o cilíndricos con banda reflectante amarilla/naranja en la parte superior.",
     poles: "Postes de madera o de hormigón rectangular con agujeros; cables eléctricos cruzando fachadas en pueblos.",
     signs: "Señal de paso de peatones con 8 rayas (en casi toda Europa son 5). Carteles de autovía azules (A-) y nacionales rojas (N-).",
-   images: [
+ images: [
       {
         src: "./img/espana-bolardo1.png",
         alt: "Bolardo de carretera en España visto por delante",
@@ -36,6 +36,16 @@ const PAISES_DATA = [
         src: "./img/espana-pasodepeatones.png",
         alt: "Señal azul de paso de peatones en España con 8 franjas blancas",
         caption: "Paso de peatones (8 franjas)"
+      },
+      {
+        src: "./img/espana-autovia.png",
+        alt: "Cartel azul de autovía en España con prefijo A-",
+        caption: "Cartel de autovía (A-)"
+      },
+      {
+        src: "./img/espana-nacional.png",
+        alt: "Cartel rojo de carretera nacional en España con prefijo N-",
+        caption: "Cartel de carretera nacional (N-)"
       }
     ],
     tips: [
