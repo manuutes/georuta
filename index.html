@@ -293,6 +293,42 @@
       color: var(--accent);
     }
 
+    .show-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .show-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .show-more-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .show-more-arrow {
+      display: inline-block;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .show-more-btn.expanded .show-more-arrow {
+      transform: rotate(180deg);
+    }
+
     .guides-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
@@ -480,6 +516,13 @@
           </div>
 
           <div class="cards-grid" id="countriesGrid"></div>
+
+          <div class="show-more-wrap" id="showMoreWrap" hidden>
+            <button class="show-more-btn" id="showMoreBtn" type="button" aria-expanded="false">
+              <span id="showMoreLabel">Ver más →</span>
+              <span class="show-more-arrow" aria-hidden="true">▾</span>
+            </button>
+          </div>
         </section>
 
         <section>
@@ -565,10 +608,16 @@
 
     applyTheme();
 
+    const INITIAL_LIMIT = 6;
     const countriesGrid = document.getElementById("countriesGrid");
     const searchInput = document.getElementById("searchInput");
     const filterButtons = document.querySelectorAll(".pill-btn");
+    const showMoreWrap = document.getElementById("showMoreWrap");
+    const showMoreBtn = document.getElementById("showMoreBtn");
+    const showMoreLabel = document.getElementById("showMoreLabel");
+
     let activeRegion = "Europa";
+    let showAllCountries = false;
 
     function renderCountries() {
       const query = searchInput.value.trim().toLowerCase();
@@ -581,10 +630,14 @@
 
       if (filtered.length === 0) {
         countriesGrid.innerHTML = `<p class="section-desc">No hay coincidencias con esa búsqueda. Prueba con otra pista.</p>`;
+        showMoreWrap.hidden = true;
         return;
       }
 
-      countriesGrid.innerHTML = filtered
+      const hasExtra = filtered.length > INITIAL_LIMIT;
+      const visibleList = showAllCountries || !hasExtra ? filtered : filtered.slice(0, INITIAL_LIMIT);
+
+      countriesGrid.innerHTML = visibleList
         .map(
           (c) => `
           <a class="card" href="./pais.html?id=${encodeURIComponent(c.id)}">
@@ -602,14 +655,31 @@
         `
         )
         .join("");
+
+      showMoreWrap.hidden = !hasExtra;
+      showMoreBtn.classList.toggle("expanded", showAllCountries);
+      showMoreBtn.setAttribute("aria-expanded", String(showAllCountries));
+      showMoreLabel.textContent = showAllCountries
+        ? "Ver menos"
+        : `Ver más → (${filtered.length - INITIAL_LIMIT} más)`;
     }
 
-    searchInput.addEventListener("input", renderCountries);
+    showMoreBtn.addEventListener("click", () => {
+      showAllCountries = !showAllCountries;
+      renderCountries();
+    });
+
+    searchInput.addEventListener("input", () => {
+      showAllCountries = false;
+      renderCountries();
+    });
+
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeRegion = btn.dataset.region;
+        showAllCountries = false;
         renderCountries();
       });
     });
