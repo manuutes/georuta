@@ -198,7 +198,7 @@ const PAISES_DATA = [
       "En las matrículas verás el escudo de dos letras del cantón (como ZH, BE, GE o TI)."
     ]
   },
-    {
+  {
     id: "italia",
     name: "Italia",
     region: "Europa",
@@ -233,7 +233,7 @@ const PAISES_DATA = [
       "Ver letras como Δ, Λ, Π, Σ o Ω en carteles y tiendas te sitúa rápido en Grecia (o Chipre).",
       "El terreno combina costas rocosas, olivares y montañas secas o matorral mediterráneo."
     ]
-  }
+  },
 {
     id: "dinamarca",
     name: "Dinamarca",
