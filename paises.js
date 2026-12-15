@@ -46,6 +46,11 @@ const PAISES_DATA = [
         src: "./img/espana-nacional.png",
         alt: "Cartel rojo de carretera nacional en España con prefijo N-",
         caption: "Cartel de carretera nacional (N-)"
+      },
+      {
+  src: "./img/espana-matricula.svg",
+  alt: "Matrícula española con banda azul europea y la letra E",
+  caption: "Matrícula española (banda azul UE con 'E')"
       }
     ],
     tips: [
