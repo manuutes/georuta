@@ -471,8 +471,7 @@
               placeholder="Ej: España, .br, amarilla, izquierda, bolardo..."
             />
             <div class="filter-pills" id="regionFilters">
-              <button class="pill-btn active" data-region="Todos" type="button">Todos</button>
-              <button class="pill-btn" data-region="Europa" type="button">Europa</button>
+              <button class="pill-btn active" data-region="Europa" type="button">Europa</button>
               <button class="pill-btn" data-region="América" type="button">América</button>
               <button class="pill-btn" data-region="Asia" type="button">Asia</button>
               <button class="pill-btn" data-region="Oceanía" type="button">Oceanía</button>
@@ -569,14 +568,14 @@
     const countriesGrid = document.getElementById("countriesGrid");
     const searchInput = document.getElementById("searchInput");
     const filterButtons = document.querySelectorAll(".pill-btn");
-    let activeRegion = "Todos";
+    let activeRegion = "Europa";
 
     function renderCountries() {
       const query = searchInput.value.trim().toLowerCase();
       const list = typeof PAISES_DATA !== "undefined" ? PAISES_DATA : [];
       const filtered = list.filter((item) => {
-        const matchesRegion = activeRegion === "Todos" || item.region === activeRegion;
-        const text = `${item.name} ${item.region} ${item.domain} ${item.drive} ${item.plate} ${item.summary}`.toLowerCase();
+        const matchesRegion = item.region === activeRegion;
+        const text = `${item.name} ${item.region} ${item.domain} ${item.drive} ${item.plates || ""} ${item.summary}`.toLowerCase();
         return matchesRegion && text.includes(query);
       });
 
@@ -596,7 +595,6 @@
             <div class="meta-row">
               <span class="meta-tag">Web: ${c.domain}</span>
               <span class="meta-tag">Conduce: ${c.drive}</span>
-              <span class="meta-tag">${c.plate}</span>
             </div>
             <p class="card-tip">${c.summary}</p>
             <span class="card-more">Abrir guía completa →</span>
