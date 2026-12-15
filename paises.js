@@ -359,5 +359,131 @@ const PAISES_DATA = [
       "La letra 'ė' (e con punto encima) es exclusiva del lituano en Europa.",
       "Los nombres de pueblos y ciudades suelen terminar en '-ai', '-is', '-us' o '-ė'."
     ]
+  },
+  {
+    id: "polonia",
+    name: "Polonia",
+    region: "Europa",
+    domain: ".pl",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y código de provincia/distrito",
+    language: "Polaco",
+    summary: "Postes de hormigón con agujeros cuadrados verticales, abundantes 'Ł' y 'Ż/Ź/Ć/Ń/Ś', y paisajes llanos o boscosos con pueblos alargados.",
+    bollards: "Bolardos blancos con banda reflectante roja o blanca (a veces con franja negra o detalles según la vía).",
+    poles: "Muy característicos los postes de hormigón con huecos rectangulares en línea vertical y postes de madera/hormigón en zonas rurales.",
+    signs: "Autopistas y vías expresas con códigos A y S, y abundancia de 'Ulica' (abreviado 'ul.'), 'Aleja' ('al.') o 'Droga'.",
+    images: [],
+    tips: [
+      "Los postes con agujeros verticales y la letra 'Ł' en carteles o tiendas son dos de las pistas más fiables en Polonia.",
+      "El polaco usa muchas consonantes con acento o barra (ą, ć, ę, ł, ń, ó, ś, ź, ż)."
+    ]
+  },
+  {
+    id: "republica-checa",
+    name: "República Checa",
+    region: "Europa",
+    domain: ".cz",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y código regional",
+    language: "Checo",
+    summary: "Carreteras con bolardos en blanco y negro o con reflectantes, arquitectura centroeuropea y palabras con 'ř', 'ě', 'č', 'š' o 'ž'.",
+    bollards: "Bolardos blancos con franja negra o reflectantes blancos/rojos en bordes de carretera.",
+    poles: "Postes de hormigón o metálicos y líneas eléctricas ordenadas en pueblos y carreteras secundarias.",
+    signs: "Autopistas con prefijo 'D' y carreteras de primera clase con 'I' (número romano), además de 'Ulice' ('ul.') o 'Náměstí'.",
+    images: [],
+    tips: [
+      "La letra 'ř' (r con acento circunflejo invertido) es exclusiva del checo.",
+      "El formato de las carreteras principales con números romanos (I/...) en señales es muy típico."
+    ]
+  },
+  {
+    id: "eslovaquia",
+    name: "Eslovaquia",
+    region: "Europa",
+    domain: ".sk",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y código de distrito",
+    language: "Eslovaco",
+    summary: "Relieve montañoso o de valles con los Cárpatos y Tatras, carreteras similares a las checas y el acento circunflejo 'ô' o letras como 'ľ', 'ĺ', 'ŕ', 'ä'.",
+    bollards: "Bolardos blancos con franja negra o reflectantes según el tramo de carretera.",
+    poles: "Postes de hormigón o madera en zonas rurales y de montaña.",
+    signs: "Autopistas con 'D' y carreteras rápidas con 'R', con términos como 'Ulica' ('ul.') o 'Námestie'.",
+    images: [],
+    tips: [
+      "A diferencia del checo, el eslovaco no tiene 'ř' pero sí usa 'ô', 'ľ', 'ĺ', 'ŕ' y 'ä'.",
+      "El relieve tiende a ser más montañoso y escarpado en el norte y centro."
+    ]
+  },
+  {
+    id: "hungria",
+    name: "Hungría",
+    region: "Europa",
+    domain: ".hu",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE",
+    language: "Húngaro",
+    summary: "Gran llanura panónica, postes con agujeros verticales similares a los de Europa central y un idioma no indoeuropeo con dobles acentos (ő, ű).",
+    bollards: "Bolardos blancos con franja negra o reflectante rojo/blanco en carreteras principales.",
+    poles: "Postes de hormigón con huecos rectangulares en línea y postes de madera o metal en pueblos.",
+    signs: "Autopistas con 'M' (como M1, M3, M7) y carreteras principales con números simples o 'út' / 'utca'.",
+    images: [],
+    tips: [
+      "Las vocales 'ő' y 'ű' (con dos rayitas encima) son un sello inconfundible del húngaro.",
+      "Las autopistas empiezan por 'M' seguida de un número."
+    ]
+  },
+  {
+    id: "rumania",
+    name: "Rumanía",
+    region: "Europa",
+    domain: ".ro",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y código de provincia (judet)",
+    language: "Rumano",
+    summary: "Paisaje muy variado entre llanuras, colinas y los Cárpatos, arquitectura rural con casas pintadas y postes con agujeros o de hormigón.",
+    bollards: "Bolardos blancos con franjas negras o reflectantes en carreteras nacionales y comarcales.",
+    poles: "Postes de hormigón con agujeros verticales y postes de madera/hormigón en zonas rurales.",
+    signs: "Carreteras nacionales con 'DN' y autopistas con 'A', con palabras como 'Strada' ('Str.') o 'Bulevardul' ('Bd.').",
+    images: [],
+    tips: [
+      "El rumano es una lengua romance con letras especiales 'ă', 'â', 'î', 'ș' y 'ț', por lo que ver 'Str.' o 'Județul' te ubica rápido.",
+      "El contraste entre pueblos rurales tradicionales y bloques urbanos es muy marcado."
+    ]
+  },
+  {
+    id: "bulgaria",
+    name: "Bulgaria",
+    region: "Europa",
+    domain: ".bg",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE",
+    language: "Búlgaro",
+    summary: "Alfabeto cirílico en carteles y comercios, montañas (Stara Planina, Rila, Pirin), valles y carreteras con numeración en cirílico o transliteración.",
+    bollards: "Bolardos blancos con reflectantes en carreteras principales y tramos de montaña.",
+    poles: "Postes de hormigón o madera en zonas rurales y pasos de montaña.",
+    signs: "Autopistas con 'А' (en cirílico) o 'A' y carreteras de primera clase con números precedidos de 'I-'.",
+    images: [],
+    tips: [
+      "Ver alfabeto cirílico con letras como 'Ъ' (yer grande) usada como vocal es un rasgo típico del búlgaro.",
+      "Combina costas del mar Negro, zonas montañosas y llanuras interiores."
+    ]
+  },
+  {
+    id: "ucrania",
+    name: "Ucrania",
+    region: "Europa",
+    domain: ".ua",
+    drive: "Derecha",
+    plates: "Blanca con banda azul y bandera ucraniana a la izquierda",
+    language: "Ucraniano",
+    summary: "Extensas llanuras agrícolas ('tierra negra'), bosques al norte, alfabeto cirílico con las letras 'і', 'ї', 'є' y 'ґ', y matrículas con bandera azul y amarilla.",
+    bollards: "Bolardos blancos con reflectante rojo o blanco/negro según el tipo de vía.",
+    poles: "Postes de hormigón o madera en caminos rurales y carreteras secundarias.",
+    signs: "Carteles en cirílico con calles denominadas 'вул.' (vul. / vulytsya) y carreteras internacionales/nacionales (M, H, P).",
+    images: [],
+    tips: [
+      "Las letras cirílicas 'і', 'ї' y 'є' distinguen rápidamente al ucraniano del ruso o el búlgaro.",
+      "La franja azul y amarilla en el extremo izquierdo de la matrícula es muy clara."
+    ]
   }
 ];
