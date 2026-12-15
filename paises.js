@@ -71,7 +71,18 @@ const PAISES_DATA = [
     bollards: "Bolardos blancos con catadióptricos rojos y blancos, o hitos de piedra/hormigón en zonas secundarias.",
     poles: "Postes de madera o de hormigón con crucetas y cables visibles en zonas rurales.",
     signs: "Carteles de autopista y vías principales azules (A y IP/IC), con topónimos en portugués (Rua, Avenida, Estrada).",
-    images: [],
+    images: [
+  {
+    src: "./img/portugal-matricula.png",
+    alt: "Matrícula portuguesa con franja amarilla en el lado derecho",
+    caption: "Matrícula portuguesa (franja amarilla a la derecha)"
+  },
+  {
+    src: "./img/portugal-poste.png",
+    alt: "Poste eléctrico portugués de hormigón escalonado",
+    caption: "Poste eléctrico portugués de hormigón escalonado"
+  }
+  ],
     tips: [
       "La franja amarilla en el extremo derecho de las matrículas es un rasgo muy rápido para diferenciarlo de España.",
       "El suelo adoquinado con dibujos geométricos en paseos y plazas es muy característico de ciudades y pueblos portugueses."
