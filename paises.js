@@ -755,5 +755,113 @@ const PAISES_DATA = [
       "Solo aparecerá en zonas muy concretas dentro del recinto vaticano en Roma.",
       "Las matrículas oficiales llevan las siglas 'SCV' (Stato della Città del Vaticano)."
     ]
+  },
+  {
+    id: "estados-unidos",
+    name: "Estados Unidos",
+    region: "América",
+    domain: ".us",
+    drive: "Derecha",
+    plates: "Variada por estado (delantera y trasera o solo trasera según el estado), a menudo con colores o diseños estatales",
+    language: "Inglés",
+    summary: "Enorme variedad de paisajes —desde desiertos del suroeste y grandes llanuras hasta bosques, costas y ciudades cuadriculadas—, con líneas amarillas centrales y autopistas interestatales.",
+    bollards: "Menos estandarizados que en Europa; suelen verse reflectantes o delineadores en curvas, arcenes y obras según el estado.",
+    poles: "Postes de madera con transformadores cilíndricos colgados y tendido aéreo muy habitual en calles y carreteras secundarias.",
+    signs: "Señales interestatales con escudo rojo y azul ('I-...'), rutas 'US' y rutas estatales, además de semáforos a menudo colgados sobre cables o pórticos.",
+    images: [],
+    tips: [
+      "Las líneas centrales amarillas y las carreteras interestatales/estatales con escudos o números son clave para orientarte.",
+      "Fíjate en la arquitectura, vegetación y el formato de las calles en cuadrícula (avenues, streets, boulevards)."
+    ]
+  },
+  {
+    id: "canada",
+    name: "Canadá",
+    region: "América",
+    domain: ".ca",
+    drive: "Derecha",
+    plates: "Variada por provincia o territorio, con el lema o diseño provincial (como 'Je me souviens' en Quebec)",
+    language: "Inglés y francés",
+    summary: "Bosques boreales, lagos, praderas y montañas en el oeste, con carreteras amplias, líneas amarillas centrales y presencia del francés sobre todo en Quebec y zonas bilingües.",
+    bollards: "Delineadores reflectantes o postes guía en arcenes y curvas según la provincia y el clima invernal.",
+    poles: "Postes de madera con transformadores y cableado aéreo en zonas urbanas y rurales.",
+    signs: "Señales con numeración provincial y rutas como la Trans-Canada ('1'), y carteles en inglés y/o francés (como 'Arrêt' en vez de 'Stop').",
+    images: [],
+    tips: [
+      "Ver francés en señales y comercios —especialmente 'Arrêt' en señales de alto— apunta muy fuerte a Quebec o zonas francófonas.",
+      "Los paisajes de pinos/coníferas, lagos y carreteras rectas o de montaña son muy habituales."
+    ]
+  },
+  {
+    id: "mexico",
+    name: "México",
+    region: "América",
+    domain: ".mx",
+    drive: "Derecha",
+    plates: "Variada por estado con diseños y colores propios en las matrículas",
+    language: "Español",
+    summary: "Relieve montañoso, altiplano, zonas áridas al norte y vegetación tropical al sur, con topes reductores de velocidad, postes de hormigón escalonados y abundante comercio local.",
+    bollards: "Bolardos y delineadores viales variables según carreteras federales, estatales o tramos urbanos.",
+    poles: "Muy característicos los postes de hormigón escalonados o con agujeros/refuerzos y el cableado aéreo denso en zonas urbanas.",
+    signs: "Carreteras federales con escudo y numeración ('MEX ...'), además de topes ('TOPE') y señales de precaución en español.",
+    images: [],
+    tips: [
+      "Los postes de hormigón escalonados, los topes en calles y carreteras y los escudos de carreteras federales ('MEX') son pistas muy útiles.",
+      "La vegetación y la arquitectura cambian mucho entre el norte seco, el centro montañoso y el sur tropical."
+    ]
+  },
+  {
+    id: "brasil",
+    name: "Brasil",
+    region: "América",
+    domain: ".br",
+    drive: "Derecha",
+    plates: "Formato Mercosur (blanco con franja superior azul y código alfanumérico) o antiguas grises según el vehículo",
+    language: "Portugués",
+    summary: "País enorme con selva, cerrado, costas tropicales, colinas y ciudades densas, idioma portugués, reverso de señales a menudo en negro y postes de hormigón escalonados.",
+    bollards: "Delineadores reflectantes y marcas viales en carreteras federales ('BR-...') y estatales.",
+    poles: "Postes de hormigón escalonados o circulares muy frecuentes en carreteras y pueblos.",
+    signs: "Carreteras con códigos 'BR-...' y palabras en portugués como 'Rua', 'Avenida', 'Rodovia' o 'Pare'.",
+    images: [],
+    tips: [
+      "El idioma portugués (con 'ç', 'ã', 'õ' y palabras como 'Rua' o 'Rodovia') te separa rápido del resto de Sudamérica.",
+      "El reverso negro en muchas señales y los postes escalonados ayudan mucho cuando no hay texto claro."
+    ]
+  },
+  {
+    id: "argentina",
+    name: "Argentina",
+    region: "América",
+    domain: ".ar",
+    drive: "Derecha",
+    plates: "Formato Mercosur (blanco con franja superior azul) o patente alfanumérica anterior",
+    language: "Español",
+    summary: "Desde la pampa llana y zonas agrícolas hasta el norte árido/andino y la Patagonia ventosa y fría al sur, con rutas nacionales y provinciales bien señalizadas.",
+    bollards: "Delineadores y postes reflectantes en rutas nacionales ('RN ...') y provinciales ('RP ...').",
+    poles: "Postes de madera, hormigón o metal según la región y el tipo de vía.",
+    signs: "Rutas nacionales con escudo 'RN' y rutas provinciales con 'RP', además de términos locales en español.",
+    images: [],
+    tips: [
+      "Los carteles de rutas con 'RN' (Ruta Nacional) o 'RP' (Ruta Provincial) son una pista directa.",
+      "El cambio climático y de paisaje de norte a sur es enorme: calor seco o selva al norte, llanura en el centro y estepa/montaña fría en el sur."
+    ]
+  },
+  {
+    id: "chile",
+    name: "Chile",
+    region: "América",
+    domain: ".cl",
+    drive: "Derecha",
+    plates: "Blanca con franja azul o negra arriba y formato de cuatro letras y dos dígitos (o dos letras y cuatro dígitos en modelos más antiguos)",
+    language: "Español",
+    summary: "Franja estrecha y alargada entre la cordillera de los Andes y el océano Pacífico, con desierto de Atacama al norte, valle central agrícola y bosques/fiordos al sur.",
+    bollards: "Delineadores y barreras en carreteras principales como la Ruta 5 (Panamericana) y caminos de montaña.",
+    poles: "Postes de madera o hormigón según zonas urbanas, agrícolas o del sur.",
+    signs: "Señales de rutas con escudo azul o numeración como '5' y cartelería en español con vocabulario chileno ('Caletera', 'Pasarela', 'Bajada').",
+    images: [],
+    tips: [
+      "Tener la cordillera de los Andes a un lado y el mar o valle central al otro —junto con palabras como 'Caletera' o 'Pasarela'— ubica muy bien a Chile.",
+      "Las matrículas con cuatro letras seguidas de dos números son muy reconocibles."
+    ]
   }
 ];
