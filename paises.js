@@ -89,7 +89,23 @@ const PAISES_DATA = [
     bollards: "Bolardos blancos con banda reflectante roja o blanca, y hitos kilométricos clásicos en los arcenes.",
     poles: "Postes de madera, metal o líneas eléctricas ordenadas con transformadores compactos en zonas rurales.",
     signs: "Señales de dirección con flechas y códigos en rojo/azul/blanco, y abundantes palabras como 'Rue', 'Route' o 'Sortie'.",
-    images: [],
+    images: [
+  {
+    src: "./img/francia-bolardo.jpg",
+    alt: "Bolardo de carretera francés blanco con franja negra inclinada y reflectante naranja",
+    caption: "Bolardo francés (franja negra inclinada y punto naranja)"
+  },
+  {
+    src: "./img/francia-matricula.jpg",
+    alt: "Matrícula francesa con banda azul a ambos lados",
+    caption: "Matrícula francesa (banda azul a ambos lados)"
+  },
+  {
+    src: "./img/francia-poste.png",
+    alt: "Poste eléctrico de carretera en Francia",
+    caption: "Poste eléctrico francés"
+  }
+  ],
     tips: [
       "Las matrículas modernas llevan dos bandas azules laterales con el logo de la UE a la izquierda y un número de departamento a la derecha.",
       "La densidad de rotondas en Francia es altísima, incluso en carreteras secundarias."
