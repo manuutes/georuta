@@ -1,5 +1,5 @@
 const PAISES_DATA = [
-{
+  {
     id: "espana",
     name: "España",
     region: "Europa",
@@ -11,7 +11,7 @@ const PAISES_DATA = [
     bollards: "Bolardos blancos rectangulares o cilíndricos con banda reflectante amarilla/naranja en la parte superior.",
     poles: "Postes de madera o de hormigón rectangular con agujeros; cables eléctricos cruzando fachadas en pueblos.",
     signs: "Señal de paso de peatones con 8 rayas (en casi toda Europa son 5). Carteles de autovía azules (A-) y nacionales rojas (N-).",
- images: [
+    images: [
       {
         src: "./img/espana-bolardo1.png",
         alt: "Bolardo de carretera en España visto por delante",
@@ -55,174 +55,39 @@ const PAISES_DATA = [
     ]
   },
   {
-    id: "francia",
-    name: "Francia",
-    region: "Europa",
-    domain: ".fr",
-    drive: "Derecha",
-    plate: "Blanca con dos bandas azules (izquierda y derecha)",
-    language: "Francés",
-    summary: "Bolardos blancos con cuello rojo o gris, placas azules en las esquinas de las calles y carreteras departamentales con prefijo D.",
-    bollards: "Cilíndricos blancos con franja roja alrededor de la parte superior (o gris en carreteras secundarias).",
-    poles: "Postes de hormigón con peldaños metálicos laterales o postes metálicos galvanizados.",
-    signs: "Carteles de dirección rectangulares blancos o verdes con flecha integrada y códigos D (Departamental) o N (Nacional).",
-    images: [],
-    tips: [
-      "Las matrículas francesas tienen franja azul tanto a la izquierda como a la derecha (único país grande de la UE así junto a Italia).",
-      "Los nombres de las calles suelen ir en placas azules con borde blanco atornilladas directamente a las paredes.",
-      "El norte es llano y verde con ladrillo rojo; el sur (Provenza) tiene piedra clara y cipreses."
-    ]
-  },
-  {
-    id: "brasil",
-    name: "Brasil",
-    region: "América",
-    domain: ".br",
-    drive: "Derecha",
-    plate: "Blanca con banda superior azul (Mercosur)",
-    language: "Portugués",
-    summary: "Tierra rojiza intensa, parte trasera de las señales pintada de negro y postes de hormigón rectangulares con escalones.",
-    bollards: "Poco frecuentes en carreteras rurales; cuando aparecen suelen ser pequeños hitos blancos con reflectante.",
-    poles: "Postes de hormigón rectangulares con huecos tipo escalera (muy característicos de Brasil).",
-    signs: "El reverso de todas las señales de tráfico está pintado de color negro mate. Líneas amarillas en el centro de la calzada.",
-    images: [],
-    tips: [
-      "El color rojo intenso de la tierra en arcenes y caminos rurales es una de las pistas más rápidas.",
-      "Fíjate en los prefijos telefónicos de dos dígitos entre paréntesis en carteles comerciales, como (11) São Paulo o (21) Río.",
-      "La vegetación tropical húmeda en el norte contrasta con las zonas más secas del interior (Cerrado y Caatinga)."
-    ]
-  },
-  {
-    id: "japon",
-    name: "Japón",
-    region: "Asia",
-    domain: ".jp",
-    drive: "Izquierda",
-    plate: "Blanca o amarilla (kei cars)",
-    language: "Japonés (Kanji, Hiragana, Katakana)",
-    summary: "Cámara situada más baja de lo habitual, reflectores circulares naranjas, escritura japonesa y bandas negras y amarillas en postes.",
-    bollards: "Delgados y blancos con reflectores redondos naranjas o blancos en la parte superior.",
-    poles: "Postes de hormigón cilíndricos con placas verticales de dirección y franjas diagonales negras y amarillas en la base.",
-    signs: "Señales de 'Pare' triangulares invertidas rojas con texto en japonés ('止まれ') y flechas azules indicando el borde de la vía en zonas nevadas.",
-    images: [],
-    tips: [
-      "La 'low cam' (cámara baja de Google) hace que los coches y bordillos se vean desde una perspectiva más cercana al suelo.",
-      "Los coches pequeños (kei cars) llevan matrícula amarilla con letras negras.",
-      "En Hokkaido (norte) verás flechas rojas y blancas apuntando hacia abajo sobre la carretera para marcar el borde cuando nieva."
-    ]
-  },
-  {
-    id: "australia",
-    name: "Australia",
-    region: "Oceanía",
-    domain: ".au",
-    drive: "Izquierda",
-    plate: "Blanca (varía según el estado)",
-    language: "Inglés",
-    summary: "Bolardos blancos finos con reflectante rojo a la izquierda y blanco a la derecha, eucaliptos y señales de velocidad negras sobre blanco.",
-    bollards: "Láminas blancas flexibles con un rectángulo rojo en el lado izquierdo de la carretera y blanco en el derecho.",
-    poles: "Postes de madera o metálicos 'Stobie' (dos vigas de acero con hormigón en medio, típicos de Australia Meridional).",
-    signs: "Límites de velocidad en números negros dentro de un círculo rojo sobre fondo rectangular blanco.",
-    images: [],
-    tips: [
-      "Los postes 'Stobie' (acero + hormigón) son exclusivos de South Australia (Adelaida y alrededores).",
-      "Si el suelo es muy rojo y árido con matorral bajo, estás en el Outback interior.",
-      "En Tasmania el paisaje es mucho más verde, montañoso y templado que en el continente."
-    ]
-  },
-  {
-    id: "sudafrica",
-    name: "Sudáfrica",
-    region: "África",
-    domain: ".za",
-    drive: "Izquierda",
-    plate: "Blanca (varía por provincia)",
-    language: "Inglés, Afrikáans, Zulú, Xhosa",
-    summary: "Conducción por la izquierda, líneas exteriores amarillas continuas en los bordes y carreteras nacionales con prefijo N.",
-    bollards: "Postes blancos bajos con reflectante rojo o amarillo en los bordes de la vía.",
-    poles: "Postes de madera con crucetas simples en zonas rurales.",
-    signs: "Carreteras nacionales marcadas con una 'N' dentro de un pentágono verde/amarillo y señales de advertencia triangulares con fondo blanco.",
-    images: [],
-    tips: [
-      "La combinación de conducir por la izquierda + líneas exteriores amarillas continuas apunta casi siempre al sur de África.",
-      "Busca palabras en afrikáans como 'Straat', 'Pad', 'Laan' o 'Rivier' en carteles urbanos.",
-      "Alrededor de Ciudad del Cabo verás montañas planas y vegetación tipo fynbos."
-    ]
-  },
-  {
-    id: "polonia",
-    name: "Polonia",
-    region: "Europa",
-    domain: ".pl",
-    drive: "Derecha",
-    plate: "Blanca con banda azul UE (código PL)",
-    language: "Polaco (letras Ł, Ż, Ź, Ś, Ć, Ń, Ą, Ę)",
-    summary: "Postes de hormigón con huecos largos verticales, letras como Ł y bolardos blancos con franja roja inclinada.",
-    bollards: "Blancos con una franja roja inclinada y a menudo el número de carretera y kilómetro impresos.",
-    poles: "Postes de hormigón con una serie de agujeros rectangulares largos de arriba abajo.",
-    signs: "Señales de paso de peatones con fondo rojo alrededor del triángulo azul o señales amarillas de advertencia con borde rojo.",
-    images: [],
-    tips: [
-      "La letra 'Ł' (una L cruzada por una barra diagonal) es una de las pistas más seguras de Polonia.",
-      "Los pueblos suelen tener casas cuadradas de dos plantas con tejados planos o ligeramente inclinados.",
-      "Es un país mayoritariamente llano, salvo en el extremo sur (montes Tatra cerca de Eslovaquia)."
-    ]
-  },
-  {
-    id: "mexico",
-    name: "México",
-    region: "América",
-    domain: ".mx",
-    drive: "Derecha",
-    plate: "Blanca con diseños variados por estado",
-    language: "Español",
-    summary: "Postes octogonales de hormigón, señal de ALTO roja octogonal y muros pintados con publicidad o propaganda política.",
-    bollards: "Hitos blancos bajos con reflectante blanco o amarillo en autopistas de cuota.",
-    poles: "Postes de hormigón de sección octogonal con crucetas metálicas o de hormigón.",
-    signs: "Señal octogonal roja con la palabra 'ALTO' (en Sudamérica suele poner 'PARE').",
-    images: [],
-    tips: [
-      "La diferencia entre 'ALTO' (México y Centroamérica) y 'PARE' (Sudamérica) descarta medio continente en un segundo.",
-      "Los topes (badenes) y las bardas pintadas a mano anunciando negocios o partidos políticos son omnipresentes.",
-      "La península de Yucatán es completamente plana y con selva baja; el centro es montañoso y más seco."
-    ]
-  },
-  {
-    id: "finlandia",
-    name: "Finlandia",
-    region: "Europa",
-    domain: ".fi",
-    drive: "Derecha",
-    plate: "Blanca con banda azul UE (código FIN)",
-    language: "Finés y Sueco (vocales dobles aa, ee, ii, ä, ö)",
-    summary: "Palabras largas llenas de vocales dobles, bosques interminables de abedules y pinos, y señales de peatones con borde amarillo.",
-    bollards: "Blancos con una franja negra inclinada y un rectángulo amarillo reflectante.",
-    poles: "Postes de madera sencillos junto a carreteras muy rectas rodeadas de bosque.",
-    signs: "Señales de advertencia triangulares con fondo amarillo y borde rojo, y pasos de peatones con contorno amarillo.",
-    images: [],
-    tips: [
-      "El idioma finés no se parece al sueco ni al noruego: busca palabras con 'ä', 'ö' y terminaciones como '-tie' (calle) o '-katu'.",
-      "En zonas bilingües de la costa oeste verás los carteles escritos primero en finés y debajo en sueco.",
-      "Carreteras muy rectas con abedules de tronco blanco a ambos lados son el paisaje estándar."
-    ]
-  },
-  {
     id: "portugal",
     name: "Portugal",
     region: "Europa",
     domain: ".pt",
     drive: "Derecha",
-    plate: "Blanca con banda azul UE y franja amarilla a la derecha",
+    plates: "Blanca con banda azul UE y franja amarilla a la derecha",
     language: "Portugués",
-    summary: "Muy parecido a España en el paisaje, pero se distingue rápido por la franja amarilla derecha en las matrículas y los bolardos blancos con franja roja.",
-    bollards: "Bolardos blancos con franja reflectante roja en la parte superior.",
-    poles: "Postes de madera o de hormigón; abundante cableado en zonas urbanas y aldeas.",
-    signs: "Carteles de dirección azules y blancos; en carreteras secundarias aparecen códigos N (Nacional) o EN.",
+    summary: "Muy parecido a España en paisaje ibérico, pero con matrículas que llevan franja amarilla a la derecha, calçadas de piedra y azulejos frecuentes.",
+    bollards: "Bolardos blancos con catadióptricos rojos y blancos, o hitos de piedra/hormigón en zonas secundarias.",
+    poles: "Postes de madera o de hormigón con crucetas y cables visibles en zonas rurales.",
+    signs: "Carteles de autopista y vías principales azules (A y IP/IC), con topónimos en portugués (Rua, Avenida, Estrada).",
     images: [],
     tips: [
-      "La franja amarilla en el extremo derecho de la matrícula delata a Portugal al instante frente a España.",
-      "Busca terminaciones como '-ão', '-ões' o '-inho' en carteles y nombres de calle.",
-      "El norte (Oporto, Braga) es más verde y húmedo; el Alentejo y el sur son más llanos, cálidos y con alcornoques."
+      "La franja amarilla en el extremo derecho de las matrículas es un rasgo muy rápido para diferenciarlo de España.",
+      "El suelo adoquinado con dibujos geométricos en paseos y plazas es muy característico de ciudades y pueblos portugueses."
+    ]
+  },
+  {
+    id: "francia",
+    name: "Francia",
+    region: "Europa",
+    domain: ".fr",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y código regional a la derecha",
+    language: "Francés",
+    summary: "Red viaria muy señalizada con rutas departamentales (D), nacionales (N) y autopistas (A), además de abundante mobiliario urbano y rotondas.",
+    bollards: "Bolardos blancos con banda reflectante roja o blanca, y hitos kilométricos clásicos en los arcenes.",
+    poles: "Postes de madera, metal o líneas eléctricas ordenadas con transformadores compactos en zonas rurales.",
+    signs: "Señales de dirección con flechas y códigos en rojo/azul/blanco, y abundantes palabras como 'Rue', 'Route' o 'Sortie'.",
+    images: [],
+    tips: [
+      "Las matrículas modernas llevan dos bandas azules laterales con el logo de la UE a la izquierda y un número de departamento a la derecha.",
+      "La densidad de rotondas en Francia es altísima, incluso en carreteras secundarias."
     ]
   },
   {
@@ -231,17 +96,16 @@ const PAISES_DATA = [
     region: "Europa",
     domain: ".uk",
     drive: "Izquierda",
-    plate: "Blanca delante y amarilla detrás",
-    language: "Inglés (y galés, gaélico escocés)",
-    summary: "Conducción por la izquierda, matrículas traseras amarillas, señales de velocidad en millas por hora (mph) y arquitectura de ladrillo o piedra muy característica.",
-    bollards: "Bolardos blancos o grises con reflectantes rojos y blancos; en muchas zonas urbanas son negros y blancos.",
-    poles: "Postes de madera o metálicos en calles y carreteras rurales.",
-    signs: "Señales de advertencia triangulares con borde rojo y fondo blanco; límites en 'mph' en vez de 'km/h'.",
+    plates: "Blanca delante y amarilla detrás",
+    language: "Inglés (y galés / gaélico en zonas concretas)",
+    summary: "Conducción por la izquierda, matrícula trasera amarilla y arquitectura de ladrillo o piedra con calles estrechas y setos.",
+    bollards: "Bolardos variados según el ayuntamiento, a menudo negros con franjas reflectantes blancas o rojas.",
+    poles: "Postes de madera o metal con cableado aéreo muy común en barrios residenciales y carreteras rurales.",
+    signs: "Distancias y límites en millas (mph), carteles de carretera con prefijos M, A y B, y señalización en inglés.",
     images: [],
     tips: [
-      "Las matrículas traseras amarillas en coches y furgonetas son una pista casi infalible.",
-      "Si ves carteles bilingües con doble 'dd', 'll' o 'w' (como 'Araf' o 'Gorsaf'), estás en Gales.",
-      "Las tierras altas de Escocia tienen colinas abiertas, brezo y pocos árboles altos."
+      "Ver coches circulando por la izquierda y una matrícula amarilla detrás reduce muchísimo las opciones.",
+      "En Gales verás carteles bilingües en inglés y galés (con doble 'l' o 'w' e 'y' frecuentes)."
     ]
   },
   {
@@ -249,37 +113,17 @@ const PAISES_DATA = [
     name: "Irlanda",
     region: "Europa",
     domain: ".ie",
-    drive: "Izquierda",
-    plate: "Blanca con banda azul UE (código IRL)",
-    language: "Inglés e Irlandés (Gaélico)",
-    summary: "Conducción por la izquierda con matrículas blancas delante y detrás, distancias en kilómetros y carteles en irlandés e inglés.",
-    bollards: "Bolardos blancos o grises con reflectante rojo a la izquierda y blanco a la derecha.",
-    poles: "Postes de madera con crucetas de madera en zonas rurales.",
-    signs: "Nombres de lugares en cursiva irlandesa arriba y en redonda inglesa abajo; carreteras con prefijo N o R.",
+    drive: "Derecha? No, izquierda",
+    plates: "Blanca delante y roja detrás",
+    language: "Inglés e irlandés (gaélico)",
+    summary: "Conducción por la izquierda, prados verdes con muros de piedra o setos y señalización bilingüe en inglés y gaélico.",
+    bollards: "Bolardos blancos con reflectantes en carreteras principales y bordes estrechos en vías rurales.",
+    poles: "Postes de madera tratada con cables eléctricos y telefónicos muy habituales en zonas rurales.",
+    signs: "Señales de velocidad en km/h pero distancias a veces en km/millas según el cartel, con topónimos en gaélico arriba o junto al inglés.",
     images: [],
     tips: [
-      "A diferencia de Reino Unido, en Irlanda la matrícula trasera es blanca (no amarilla) y las señales de velocidad van en km/h.",
-      "Los muros de piedra seca y los prados verdes con setos son muy habituales en el oeste y el interior.",
-      "Palabras como 'Baile' (pueblo) o 'Bóthar' (camino) aparecen en carteles locales."
-    ]
-  },
-  {
-    id: "paises-bajos",
-    name: "Países Bajos",
-    region: "Europa",
-    domain: ".nl",
-    drive: "Derecha",
-    plate: "Amarilla completa (con banda azul UE a la izquierda)",
-    language: "Neerlandés",
-    summary: "Matrículas amarillas en la mayoría de coches, carriles bici rojos separados por bordillos o líneas, canales y terreno totalmente llano.",
-    bollards: "Bolardos blancos con franja negra inclinada y reflectante rojo o blanco según el lado.",
-    poles: "Farolas y postes metálicos limpios; cableado eléctrico casi siempre soterrado.",
-    signs: "Carriles bici asfaltados en rojo o rojo ladrillo y señales azules características de rutas ciclistas y autopistas.",
-    images: [],
-    tips: [
-      "La combinación de matrículas amarillas + carriles bici rojos + terreno plano es súper reconocible.",
-      "Los nombres de calles suelen terminar en '-straat', '-weg' o '-laan' y hay canales o diques en muchas zonas.",
-      "Si ves carteles bilingües con 'strjitte' o 'wei', fíjate en la provincia de Frisia (norte)."
+      "Las matrículas traseras rojas y los carteles con nombres en irlandés (por ejemplo 'Baile Átha Cliath' para Dublín) son pistas muy claras.",
+      "El paisaje rural suele ser muy verde, con parcelas pequeñas separadas por muros de piedra seca."
     ]
   },
   {
@@ -288,17 +132,52 @@ const PAISES_DATA = [
     region: "Europa",
     domain: ".be",
     drive: "Derecha",
-    plate: "Blanca con letras y números en rojo",
-    language: "Neerlandés (flamenco), Francés y Alemán",
-    summary: "Matrículas con caracteres rojos, alumbrado público muy abundante incluso en carreteras secundarias y asfalto a veces irregular.",
-    bollards: "Bolardos blancos con franja negra o reflectantes blancos/rojos.",
-    poles: "Abundantes farolas y postes de hormigón/metal a lo largo de carreteras y calles.",
-    signs: "Carteles con flecha direccional en el extremo y nombres de localidades que cambian de idioma según la región.",
+    plates: "Blanca con letras rojas y banda azul UE",
+    language: "Neerlandés (flamenco), francés y alemán",
+    summary: "Matrículas con caracteres rojos, alumbrado público muy presente en autopistas y cambio de idioma entre Flandes y Valonia.",
+    bollards: "Bolardos blancos con bandas reflectantes y señalización densa por la alta densidad de población.",
+    poles: "Postes metálicos y de hormigón con abundante iluminación vial.",
+    signs: "Carteles en neerlandés al norte (Straat, Steenweg) y en francés al sur (Rue, Chaussée).",
     images: [],
     tips: [
-      "Las matrículas belgas suelen llevar caracteres en rojo sobre fondo blanco (fácil de distinguir de otros países de la UE).",
-      "El norte (Flandes) es más llano y habla neerlandés; el sur (Valonia) tiene más colinas y bosques y habla francés.",
-      "Es habitual ver muchas farolas encendidas o alineadas a lo largo de tramos largos."
+      "Las matrículas belgas con texto en rojo son una pista inmediata.",
+      "Fíjate en el idioma de los carteles: neerlandés en Flandes, francés en Valonia y Bruselas bilingüe."
+    ]
+  },
+  {
+    id: "paises-bajos",
+    name: "Países Bajos",
+    region: "Europa",
+    domain: ".nl",
+    drive: "Derecha",
+    plates: "Amarilla delante y detrás",
+    language: "Neerlandés",
+    summary: "Terreno muy llano, canales, carriles bici separados en rojo o asfalto marcado y matrículas amarillas.",
+    bollards: "Bolardos blancos y negros o con bandas reflectantes junto a carriles bici y carreteras.",
+    poles: "Postes metálicos de alumbrado y señalización muy estandarizados.",
+    signs: "Señales azules y blancas con tipografía característica y palabras como 'Straat', 'Weg', 'Fiets' o 'Provinciale weg'.",
+    images: [],
+    tips: [
+      "Matrícula amarilla en ambos sentidos más carriles bici muy marcados y terreno plano apuntan fuerte a Países Bajos.",
+      "Los ladrillos oscuros o rojizos en casas y aceras son muy habituales."
+    ]
+  },
+  {
+    id: "alemania",
+    name: "Alemania",
+    region: "Europa",
+    domain: ".de",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y pegatinas de inspección",
+    language: "Alemán",
+    summary: "Red de autobahn azules y carreteras federales amarillas (B), arquitectura ordenada y señales con tipografía muy reconocible.",
+    bollards: "Bolardos blancos con banda reflectante negra/roja o blanca según el tipo de vía.",
+    poles: "Postes metálicos y de hormigón bien mantenidos en zonas urbanas y rurales.",
+    signs: "Autopistas con escudo azul y letra 'A', carreteras federales en amarillo con 'B', y abundantes 'Straße' o 'Weg'.",
+    images: [],
+    tips: [
+      "La letra 'ß' (Eszett) y palabras compuestas largas en carteles son típicas del alemán.",
+      "Las matrículas suelen empezar por 1 a 3 letras de ciudad o distrito seguidas de guiones y números."
     ]
   },
   {
@@ -307,17 +186,178 @@ const PAISES_DATA = [
     region: "Europa",
     domain: ".ch",
     drive: "Derecha",
-    plate: "Blanca con escudo del cantón y bandera suiza",
-    language: "Alemán, Francés, Italiano y Romanche",
-    summary: "Matrículas cortas con el escudo del cantón a la derecha, calles muy limpias y cuidadas, y relieves alpinos o prealpinos.",
-    bollards: "Bolardos blancos con banda reflectante roja o negra.",
-    poles: "Postes limpios y señalización muy ordenada; abundante infraestructura ferroviaria y de montaña.",
-    signs: "Nombres de calles en placas azules o blancas con tipografía muy clara y códigos de cantón en matrículas (ZH, BE, GE, TI...).",
+    plates: "Blanca con escudo del cantón y bandera suiza",
+    language: "Alemán, francés, italiano y romanche",
+    summary: "Entorno alpino o de colinas muy cuidado, carreteras limpias y cuatro idiomas según la zona del país.",
+    bollards: "Bolardos blancos con franjas negras o reflectantes y quitamiedos muy presentes en zonas de montaña.",
+    poles: "Postes metálicos y líneas eléctricas adaptadas a zonas de nieve y pendiente.",
+    signs: "Autopistas verdes (a diferencia de las azules de muchos vecinos) y topónimos en alemán, francés o italiano.",
     images: [],
     tips: [
-      "Mirar el escudo del cantón a la derecha de la matrícula (por ejemplo ZH para Zúrich, BE para Berna, VD para Vaud) afina muchísimo la zona.",
-      "El idioma del cartel te separa rápido entre zona germanófona, francófona o italófona (Tesino).",
-      "Las casas de madera tipo chalet y los prados alpinos son muy típicos de zonas de montaña."
+      "Las autopistas suizas están señalizadas en verde, un detalle muy distintivo.",
+      "En las matrículas verás el escudo de dos letras del cantón (como ZH, BE, GE o TI)."
+    ]
+  },
+    {
+    id: "italia",
+    name: "Italia",
+    region: "Europa",
+    domain: ".it",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE a ambos lados",
+    language: "Italiano",
+    summary: "Carreteras con líneas y detalles característicos, arquitectura mediterránea y abundante señalización con 'Via', 'Corso' o 'Strada'.",
+    bollards: "Bolardos blancos o grises con reflectantes en carreteras y curvas.",
+    poles: "Postes de hormigón, madera o metal con cableado visible en pueblos y zonas rurales.",
+    signs: "Autopistas verdes (Autostrade) y carreteras estatales/provinciales con códigos como SS o SP.",
+    images: [],
+    tips: [
+      "Las matrículas italianas llevan franja azul con la UE a la izquierda y otra franja azul a la derecha con las dos letras de la provincia.",
+      "Palabras como 'Via', 'Piazza', 'Comune di' y 'Uscita' aparecen constantemente."
+    ]
+  },
+  {
+    id: "grecia",
+    name: "Grecia",
+    region: "Europa",
+    domain: ".gr",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y letras en mayúscula",
+    language: "Griego",
+    summary: "Alfabeto griego en señales y comercios, relieve montañoso o costero mediterráneo y carreteras con curvas.",
+    bollards: "Bolardos blancos con franjas negras o reflectantes según el tramo.",
+    poles: "Postes de hormigón o madera en zonas rurales y costeras.",
+    signs: "Carteles a menudo en alfabeto griego y transliteración latina en vías principales.",
+    images: [],
+    tips: [
+      "Ver letras como Δ, Λ, Π, Σ o Ω en carteles y tiendas te sitúa rápido en Grecia (o Chipre).",
+      "El terreno combina costas rocosas, olivares y montañas secas o matorral mediterráneo."
+    ]
+  }
+{
+    id: "dinamarca",
+    name: "Dinamarca",
+    region: "Europa",
+    domain: ".dk",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE (o amarilla/mixta en vehículos comerciales)",
+    language: "Danés",
+    summary: "Terreno muy llano, molinos eólicos, casas de ladrillo con tejados inclinados y bolardos amarillos con banda reflectante.",
+    bollards: "Bolardos amarillos muy característicos con banda reflectante blanca o roja en la parte superior.",
+    poles: "Escasos postes eléctricos aéreos en carreteras; predominan señales metálicas bajas y limpias.",
+    signs: "Señales de dirección blancas con texto en rojo o azul y palabras con letras 'æ', 'ø' y 'å' (como 'Vej' o 'Gade').",
+    images: [],
+    tips: [
+      "Los bolardos amarillos son una de las pistas más rápidas para identificar Dinamarca.",
+      "El danés comparte las letras 'æ' y 'ø' con el noruego, pero el relieve danés es prácticamente plano."
+    ]
+  },
+  {
+    id: "noruega",
+    name: "Noruega",
+    region: "Europa",
+    domain: ".no",
+    drive: "Derecha",
+    plates: "Blanca con banda azul y bandera noruega (sin estrellas de la UE)",
+    language: "Noruego",
+    summary: "Fiordos, montañas escarpadas, túneles frecuentes, casas de madera pintadas de rojo, blanco u ocre y líneas discontinuas amarillas en el centro de la calzada.",
+    bollards: "Bolardos blancos con reflectante blanco o amarillo en carreteras de montaña y túneles.",
+    poles: "Postes de madera en zonas rurales y valles, a menudo con reflectores para la nieve.",
+    signs: "Señales de advertencia con fondo amarillo en tramos o señales blancas/azules con tipografía noruega y letras 'æ', 'ø' y 'å'.",
+    images: [],
+    tips: [
+      "Las líneas centrales discontinuas de color amarillo en carreteras de doble sentido son muy típicas de Noruega.",
+      "La matrícula lleva bandera noruega en la banda azul en lugar del círculo de estrellas de la Unión Europea."
+    ]
+  },
+  {
+    id: "suecia",
+    name: "Suecia",
+    region: "Europa",
+    domain: ".se",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE (formato ABC 123)",
+    language: "Sueco",
+    summary: "Bosques extensos de pinos y abedules, lagos, casas de madera color rojo Falun y líneas discontinuas blancas cortas en el borde de la carretera.",
+    bollards: "Bolardos blancos con banda reflectante blanca o naranja/roja en carreteras principales.",
+    poles: "Postes de madera en carreteras secundarias y rurales.",
+    signs: "Señales de advertencia con fondo amarillo y borde rojo, además de palabras con 'ä', 'ö' y 'å' (como 'Väg' o 'Gata').",
+    images: [],
+    tips: [
+      "Las líneas discontinuas cortas en los bordes laterales de la calzada diferencian muy bien Suecia de Noruega y Finlandia.",
+      "Las letras 'ä' y 'ö' junto con 'å' apuntan directamente al sueco."
+    ]
+  },
+  {
+    id: "finlandia",
+    name: "Finlandia",
+    region: "Europa",
+    domain: ".fi",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE (formato ABC-123 con guion)",
+    language: "Finés y sueco",
+    summary: "Paisaje llano o suavemente ondulado repleto de bosques de abedules y pinos, lagos y carteles con palabras largas llenas de vocales dobles.",
+    bollards: "Bolardos blancos con reflectante negro y blanco/rojo en carreteras principales.",
+    poles: "Postes de madera y transformadores característicos en cruces rurales.",
+    signs: "Señales de advertencia con fondo amarillo y borde rojo, y topónimos terminados frecuentemente en '-järvi', '-kylä' o '-tie'.",
+    images: [],
+    tips: [
+      "El finés tiene palabras muy reconocibles con vocales dobladas (aa, ee, ii, oo, uu, ää, öö) y terminaciones como 'tie' (carretera) o 'katu' (calle).",
+      "En la costa oeste y sur verás carteles bilingües en finés y sueco."
+    ]
+  },
+  {
+    id: "estonia",
+    name: "Estonia",
+    region: "Europa",
+    domain: ".ee",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE (formato 123 ABC)",
+    language: "Estonio",
+    summary: "Terreno muy llano con bosques mixtos, arquitectura de madera y soviética combinada, y lengua finougria parecida al finés.",
+    bollards: "Bolardos blancos con franja negra inclinada y reflectante blanco o rojo/amarillo.",
+    poles: "Postes de madera o de hormigón en caminos rurales y pueblos.",
+    signs: "Señales azules y blancas con palabras como 'Tee', 'Tänav' o 'Maantee' y uso frecuente de 'õ', 'ä', 'ö' y 'ü'.",
+    images: [],
+    tips: [
+      "La letra 'õ' (o con virgulilla) es una pista clave del idioma estonio frente al finés.",
+      "El formato de matrícula suele ser tres números seguidos de tres letras."
+    ]
+  },
+  {
+    id: "letonia",
+    name: "Letonia",
+    region: "Europa",
+    domain: ".lv",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE (formato AB-1234 con guion)",
+    language: "Letón",
+    summary: "Bosques de coníferas y abedules, llanuras, carreteras rectas y carteles con letras con macrón (ā, ē, ī, ū).",
+    bollards: "Bolardos blancos con franja negra y reflectante naranja/rojo o blanco.",
+    poles: "Postes de hormigón o madera en zonas rurales.",
+    signs: "Carteles azules con palabras como 'Iela' (calle) o 'Ceļš' (camino) y consonantes con cedilla (ķ, ļ, ņ, ģ).",
+    images: [],
+    tips: [
+      "Fíjate en las vocales con barra horizontal encima (ā, ē, ī, ū) y en palabras terminadas en '-s' o '-a' típicas del letón.",
+      "Las matrículas llevan dos letras, un guion y hasta cuatro cifras."
+    ]
+  },
+  {
+    id: "lituania",
+    name: "Lituania",
+    region: "Europa",
+    domain: ".lt",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE (formato ABC 123)",
+    language: "Lituano",
+    summary: "Paisaje llano con campos abiertos, bosques, iglesias y cruces de madera tradicionales, y el país más meridional de los tres bálticos.",
+    bollards: "Bolardos blancos con banda negra y reflectante naranja o blanco.",
+    poles: "Postes de hormigón o madera con crucetas metálicas en zonas rurales.",
+    signs: "Carteles con palabras como 'Gatvė' (calle), 'Kelias' (carretera) y letras especiales como 'ą', 'ę', 'ė', 'į', 'ų', 'ū'.",
+    images: [],
+    tips: [
+      "La letra 'ė' (e con punto encima) es exclusiva del lituano en Europa.",
+      "Los nombres de pueblos y ciudades suelen terminar en '-ai', '-is', '-us' o '-ė'."
     ]
   }
 ];
