@@ -485,5 +485,275 @@ const PAISES_DATA = [
       "Las letras cirílicas 'і', 'ї' y 'є' distinguen rápidamente al ucraniano del ruso o el búlgaro.",
       "La franja azul y amarilla en el extremo izquierdo de la matrícula es muy clara."
     ]
+  },
+  {
+    id: "croacia",
+    name: "Croacia",
+    region: "Europa",
+    domain: ".hr",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y escudo croata junto al código de ciudad",
+    language: "Croata",
+    summary: "Costa adriática con islas y piedra caliza, interior de colinas y llanuras, y alfabeto latino con 'č', 'ć', 'đ', 'š' y 'ž'.",
+    bollards: "Bolardos blancos con reflectantes según el tramo de carretera y quitamiedos en zonas costeras y de montaña.",
+    poles: "Postes de hormigón o madera en zonas rurales y costeras.",
+    signs: "Autopistas con prefijo 'A' (como A1) y carreteras estatales con 'D', con palabras como 'Ulica' ('ul.') o 'Cesta'.",
+    images: [],
+    tips: [
+      "El escudo a cuadros rojos y blancos en la matrícula junto a las letras de ciudad (como ZG, ST, RI) es muy característico.",
+      "La costa dálmata tiene piedra clara, cipreses y calas rocosas."
+    ]
+  },
+  {
+    id: "eslovenia",
+    name: "Eslovenia",
+    region: "Europa",
+    domain: ".si",
+    drive: "Derecha",
+    plates: "Blanca con banda azul UE y código de región",
+    language: "Esloveno",
+    summary: "Paisaje muy verde entre los Alpes, colinas y un pequeño tramo de costa adriática, con carreteras limpias y letras 'č', 'š' y 'ž'.",
+    bollards: "Bolardos blancos con franja negra o reflectantes en carreteras principales y secundarias.",
+    poles: "Postes de hormigón o madera en valles y zonas rurales.",
+    signs: "Autopistas con prefijo 'A' y vías rápidas con 'H', con palabras como 'Ulica' ('ul.') o 'Cesta'.",
+    images: [],
+    tips: [
+      "Combina relieve alpino/boscoso centroeuropeo con el mismo sistema de acentos eslavos ('č', 'š', 'ž') que Croacia.",
+      "Es un país compacto con señalización muy cuidada."
+    ]
+  },
+  {
+    id: "serbia",
+    name: "Serbia",
+    region: "Europa",
+    domain: ".rs",
+    drive: "Derecha",
+    plates: "Blanca con banda azul, escudo serbio y código de ciudad",
+    language: "Serbio",
+    summary: "Valles fluviales (Danubio, Sava), colinas y montañas, donde conviven el alfabeto cirílico y el latino en carteles y comercios.",
+    bollards: "Bolardos blancos con reflectantes o franjas según el tipo de carretera.",
+    poles: "Postes de hormigón o madera en zonas rurales y carreteras comarcales.",
+    signs: "Autopistas con prefijo 'A' y carreteras estatales con números o letras, con topónimos en cirílico y/o latín.",
+    images: [],
+    tips: [
+      "Ver el mismo nombre o palabra en cirílico y en alfabeto latino (con 'č', 'ć', 'đ', 'š', 'ž') es muy típico de Serbia.",
+      "Las matrículas llevan el escudo serbio antes de las dos letras de ciudad."
+    ]
+  },
+  {
+    id: "bosnia-y-herzegovina",
+    name: "Bosnia y Herzegovina",
+    region: "Europa",
+    domain: ".ba",
+    drive: "Derecha",
+    plates: "Blanca con banda azul (sin escudo nacional) y formato de 3 letras, guion, 1 dígito y 2 letras",
+    language: "Bosnio, croata y serbio",
+    summary: "Montañas y valles profundos, carreteras sinuosas, arquitectura mixta (otomana, austrohúngara y yugoslava) y doble alfabeto cirílico/latino.",
+    bollards: "Bolardos blancos o con reflectantes en tramos de montaña y carreteras principales.",
+    poles: "Postes de hormigón y madera frecuentes en valles y pueblos de montaña.",
+    signs: "Carteles a menudo con duplicado o alternancia entre alfabeto latino y cirílico en carreteras y localidades.",
+    images: [],
+    tips: [
+      "Las matrículas tienen un formato muy particular sin escudo estatal (por ejemplo ABC-1-DE).",
+      "El relieve montañoso con valles estrechos y ríos es muy habitual."
+    ]
+  },
+  {
+    id: "montenegro",
+    name: "Montenegro",
+    region: "Europa",
+    domain: ".me",
+    drive: "Derecha",
+    plates: "Blanca con banda azul y dos letras de municipio seguidas de números",
+    language: "Montenegrino",
+    summary: "Contraste brusco entre costa adriática escarpada y montañas altas del interior, con carreteras de curvas y uso de cirílico y latín.",
+    bollards: "Bolardos blancos con reflectantes o marcas en bordes de carretera en zonas de montaña.",
+    poles: "Postes de hormigón y madera en zonas rurales y pasos elevados.",
+    signs: "Carreteras principales con numeración 'M-' y topónimos en alfabeto latino o cirílico.",
+    images: [],
+    tips: [
+      "Las matrículas empiezan por dos letras del municipio (como PG, BD, KO, NK) y un código de ciudad pequeño.",
+      "Pasar de calas mediterráneas a picos montañosos en pocos kilómetros es muy característico."
+    ]
+  },
+  {
+    id: "albania",
+    name: "Albania",
+    region: "Europa",
+    domain: ".al",
+    drive: "Derecha",
+    plates: "Blanca con banda roja a la izquierda y dos letras de provincia a la derecha",
+    language: "Albanés",
+    summary: "Montañas, costa adriática/jónica, carreteras con curvas, búnkeres antiguos visibles en algunos paisajes y el idioma albanés con 'ë' y 'ç'.",
+    bollards: "Bolardos blancos o marcas viales variables según el tramo de carretera.",
+    poles: "Postes de hormigón y madera con cableado a veces visible en zonas rurales y periféricas.",
+    signs: "Carreteras con códigos 'SH' (como SH1, SH2, SH8) y palabras como 'Rruga' (calle) o 'Dalje' (salida).",
+    images: [],
+    tips: [
+      "La franja roja a la izquierda de la matrícula (en lugar de azul) es una pista rápida de Albania.",
+      "El albanés usa sobre todo 'ë' y 'ç' y palabras como 'Rruga' o 'Qyteti'."
+    ]
+  },
+  {
+    id: "macedonia-del-norte",
+    name: "Macedonia del Norte",
+    region: "Europa",
+    domain: ".mk",
+    drive: "Derecha",
+    plates: "Blanca con banda azul, código de dos letras de ciudad y dos letras + tres dígitos",
+    language: "Macedonio (y albanés en zonas occidentales)",
+    summary: "Valles rodeados de montañas, lagos como Ohrid o Prespa, alfabeto cirílico con letras propias como 'ѓ', 'ќ', 'ѕ', 'ј', 'љ', 'њ' y 'џ'.",
+    bollards: "Bolardos blancos o con reflectantes según el tipo de vía.",
+    poles: "Postes de hormigón o madera en zonas rurales y carreteras secundarias.",
+    signs: "Autopistas con 'A' y carreteras nacionales con 'R', en cirílico y/o transliteración latina.",
+    images: [],
+    tips: [
+      "Las letras cirílicas 'ѓ' y 'ќ' distinguen rápido al macedonio de otros idiomas cirílicos.",
+      "En el oeste y noroeste verás carteles y comercios también en albanés."
+    ]
+  },
+  {
+    id: "moldavia",
+    name: "Moldavia",
+    region: "Europa",
+    domain: ".md",
+    drive: "Derecha",
+    plates: "Blanca con banda azul y bandera moldava a la izquierda",
+    language: "Rumano (moldavo)",
+    summary: "Colinas suaves, viñedos y campos agrícolas entre los ríos Prut y Dniéster, con idioma rumano en alfabeto latino.",
+    bollards: "Bolardos blancos o con reflectantes en carreteras principales.",
+    poles: "Postes de hormigón o madera en caminos rurales y pueblos.",
+    signs: "Carreteras con códigos como 'M', 'R' o 'G' y palabras en rumano como 'Strada' o 'Sat'.",
+    images: [],
+    tips: [
+      "Combina idioma rumano con paisaje de colinas agrícolas y viñedos sin los grandes picos de los Cárpatos.",
+      "La matrícula muestra la bandera moldava en la banda azul izquierda."
+    ]
+  },
+  {
+    id: "luxemburgo",
+    name: "Luxemburgo",
+    region: "Europa",
+    domain: ".lu",
+    drive: "Derecha",
+    plates: "Amarilla delante y detrás (con banda azul UE)",
+    language: "Luxemburgués, francés y alemán",
+    summary: "País pequeño, muy próspero y arbolado, con matrículas amarillas, carreteras en excelente estado y presencia habitual de francés y alemán.",
+    bollards: "Bolardos blancos con banda reflectante roja o blanca.",
+    poles: "Postes metálicos y de hormigón limpios y bien mantenidos.",
+    signs: "Señalización clara en francés/alemán/luxemburgués y autopistas con prefijo 'A' o 'B'.",
+    images: [],
+    tips: [
+      "Si ves matrículas amarillas como en Países Bajos pero con relieve de colinas/bosques y carteles en francés o alemán, revisa Luxemburgo.",
+      "El tráfico y las infraestructuras suelen verse muy cuidadas."
+    ]
+  },
+  {
+    id: "islandia",
+    name: "Islandia",
+    region: "Europa",
+    domain: ".is",
+    drive: "Derecha",
+    plates: "Blanca con banda azul e 'IS' (sin estrellas de la UE)",
+    language: "Islandés",
+    summary: "Paisaje volcánico, campos de lava cubiertos de musgo, cascadas, glaciares, carreteras largas con pocos árboles y bolardos amarillos.",
+    bollards: "Bolardos amarillos muy visibles en carreteras principales (como la Ring Road / Ruta 1).",
+    poles: "Postes de madera o metal espaciados en zonas abiertas y costeras.",
+    signs: "Carreteras numeradas (la principal es la '1') y palabras en islandés con 'þ', 'ð', 'æ' y 'ö' (como 'Vegur').",
+    images: [],
+    tips: [
+      "El paisaje volcánico/musgoso casi sin árboles junto con bolardos amarillos y letras 'þ' o 'ð' es inconfundible.",
+      "La matrícula lleva 'IS' en azul en lugar de las estrellas de la UE."
+    ]
+  },
+  {
+    id: "andorra",
+    name: "Andorra",
+    region: "Europa",
+    domain: ".ad",
+    drive: "Derecha",
+    plates: "Blanca con franja azul o 'AND' a la izquierda y escudo andorrano",
+    language: "Catalán",
+    summary: "Valle pirenaico de alta montaña entre España y Francia, con carreteras de curvas, estaciones de esquí y abundante comercio e idioma catalán.",
+    bollards: "Bolardos y marcas viales variables en carreteras de montaña y accesos.",
+    poles: "Postes de madera, hormigón o metal en valles y núcleos urbanos de montaña.",
+    signs: "Señales en catalán ('Carrer', 'Av.', 'Sortida') y carreteras numeradas ('CG-1', 'CG-2', etc.).",
+    images: [],
+    tips: [
+      "Combina paisaje pirenaico de alta montaña con idioma catalán y un entorno muy comercial.",
+      "Las matrículas llevan el escudo de Andorra y la identificación 'AND'."
+    ]
+  },
+  {
+    id: "monaco",
+    name: "Mónaco",
+    region: "Europa",
+    domain: ".mc",
+    drive: "Derecha",
+    plates: "Blanca con escudo principesco a la izquierda y cuatro caracteres",
+    language: "Francés",
+    summary: "Enclave urbano costero junto a la Riviera francesa con edificios altos, puertos deportivos, túneles y calles muy densas.",
+    bollards: "Predomina la señalización urbana y vial de ciudad compacta frente a bolardos de carretera abierta.",
+    poles: "Farolas y postes urbanos en calles muy transitadas y zonas portuarias.",
+    signs: "Señalización en francés en un entorno urbano muy compacto y con desniveles pronunciados.",
+    images: [],
+    tips: [
+      "Si ves entorno urbano mediterráneo/francés extremadamente denso en ladera o junto a yates y puertos, revisa Mónaco.",
+      "Las matrículas llevan el escudo de Mónaco a la izquierda y un código corto de cuatro caracteres."
+    ]
+  },
+  {
+    id: "malta",
+    name: "Malta",
+    region: "Europa",
+    domain: ".mt",
+    drive: "Izquierda",
+    plates: "Blanca o amarilla con banda azul y 'M' a la izquierda",
+    language: "Maltés e inglés",
+    summary: "Archipiélago mediterráneo con piedra caliza color miel, muros de piedra seca, conducción por la izquierda y un idioma semítico mezclado con italiano e inglés.",
+    bollards: "Señalización vial adaptada a vías insulares y urbanas.",
+    poles: "Postes y cableado visibles en calles y carreteras secundarias de las islas.",
+    signs: "Carteles en inglés y maltés con palabras como 'Triq' (calle) y letras como 'ġ', 'ħ', 'ż' y 'ċ'.",
+    images: [],
+    tips: [
+      "Conducción por la izquierda en un entorno mediterráneo de piedra clara con palabras en maltés ('Triq') e inglés.",
+      "Las letras 'ġ', 'ħ' y 'ż' en carteles o tiendas ayudan a distinguir el maltés."
+    ]
+  },
+  {
+    id: "san-marino",
+    name: "San Marino",
+    region: "Europa",
+    domain: ".sm",
+    drive: "Derecha",
+    plates: "Blanca con escudo de San Marino a la izquierda y código 'RSM'",
+    language: "Italiano",
+    summary: "Enclave montañoso dentro de Italia coronado por el monte Titano y sus torres, con estética y cartelería muy similares a las italianas.",
+    bollards: "Bolardos y marcas viales en carreteras de colina y acceso.",
+    poles: "Postes y alumbrado típicos de zonas urbanas y de colina en el norte/centro de Italia.",
+    signs: "Cartelería en italiano y carreteras locales en entorno de colina/montaña.",
+    images: [],
+    tips: [
+      "Parece mucho Italia a simple vista, pero fíjate en el escudo de San Marino en matrículas y la cercanía al monte Titano.",
+      "Es un territorio pequeño y montañoso rodeado por Emilia-Romaña y Las Marcas."
+    ]
+  },
+  {
+    id: "ciudad-del-vaticano",
+    name: "Ciudad del Vaticano",
+    region: "Europa",
+    domain: ".va",
+    drive: "Derecha",
+    plates: "Blanca con 'SCV' y escudo papal",
+    language: "Italiano y latín",
+    summary: "Pequeño enclave amurallado dentro de Roma con plazas monumentales, basílica y calles vigiladas en un entorno urbano romano.",
+    bollards: "Delimitations y bolardos urbanos propios de accesos peatonales y zonas restringidas.",
+    poles: "Alumbrado y mobiliario urbano de entorno romano.",
+    signs: "Indicaciones en italiano y latín en un recinto amurallado dentro de Roma.",
+    images: [],
+    tips: [
+      "Solo aparecerá en zonas muy concretas dentro del recinto vaticano en Roma.",
+      "Las matrículas oficiales llevan las siglas 'SCV' (Stato della Città del Vaticano)."
+    ]
   }
 ];
